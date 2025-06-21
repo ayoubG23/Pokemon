@@ -1,0 +1,23 @@
+package com.example.pokemonproject.model.pokemon;
+
+import com.example.pokemonproject.model.attacke.*;
+
+//https://pokewiki.de/Glurak
+public class Glurak extends Pokemon{
+    public Glurak(){
+        name = "Glurak";
+        typP = Type.Feuer;
+        typS = Type.Flug;
+        kp=185;
+        leben = kp;
+        ang = 149;
+        ver = 143;
+        spang = 177;
+        spver = 150;
+        init = 167;
+        buff = new double[] {0.0,0.0,0.0,0.0,0.0};
+        status = Status.NULL;
+        at = new Attacke[] {new Flammenwurf(), new Luftschnitt(), new Drachenklaue(), new Inferno()};
+        bild1 = ".../glurak1.png oder so";
+    }
+}
