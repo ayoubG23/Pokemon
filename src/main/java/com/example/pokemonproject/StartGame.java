@@ -1,10 +1,9 @@
 package com.example.pokemonproject;
 
+import com.example.pokemonproject.graphics.BattleView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class StartGame extends Application {
     public static void main(String[] args) {
@@ -12,9 +11,9 @@ public class StartGame extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) throws IOException {
+    public void start(Stage primaryStage) {
         BattleView battleView = new BattleView();
-        Scene scene = new Scene(battleView.createContent(), 800, 600);
+        Scene scene = new Scene(battleView.createContent(), 830, 800);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Pokemon Battle");
         primaryStage.show();

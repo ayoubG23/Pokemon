@@ -1,4 +1,4 @@
-package com.example.pokemonproject;
+package com.example.pokemonproject.graphics;
 
 import com.example.pokemonproject.model.attacke.Attacke;
 import com.example.pokemonproject.model.attacke.AttackeReturn;
@@ -11,8 +11,13 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.jetbrains.annotations.NotNull;
+
+import java.net.URL;
 
 public class BattleView {
     private final TextArea log = new TextArea();
@@ -45,8 +50,28 @@ public class BattleView {
         log.setEditable(false);
         log.setPrefHeight(300);
 
-        root.getChildren().addAll(hpInfo, new Label("Choose Attack for " + p1.getName() + ":"), attackButtons, new Label("Battle Log:"), log);
+        // Background Image
+        ImageView view = getImageView();
+
+        root.getChildren().addAll(
+                hpInfo,
+                new Label("Choose Attack for " + p1.getName() + ":"),
+                attackButtons, new Label("Battle Log:"),
+                log,
+                view);
         return root;
+    }
+
+    @NotNull
+    private ImageView getImageView() {
+        URL url = getClass().getResource("/images/background.png");
+        assert url != null;
+        Image img = new Image(url.toExternalForm());
+        ImageView imageView = new ImageView(img);
+        imageView.setFitWidth(800);
+        imageView.setFitHeight(600);
+        imageView.setPreserveRatio(true);
+        return imageView;
     }
 
     private void useAttack(int attackIndex) {

@@ -10,7 +10,10 @@ module com.example.pokemonproject {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires annotations;
 
     opens com.example.pokemonproject to javafx.fxml;
     exports com.example.pokemonproject;
+    exports com.example.pokemonproject.graphics;
+    opens com.example.pokemonproject.graphics to javafx.fxml;
 }
