@@ -76,14 +76,14 @@ public abstract class Pokemon {
         int rnd = (int)(Math.random()*101);
         switch (status) {
             case Schlaf:
-                status = rnd<=35?Status.Schlaf:Status.NULL;
+                status = rnd<=40?Status.Schlaf:Status.NULL;
                 break;
             case Vergiftet:
                 this.Damage((int) (kp/8.0));
                 break;
             case Brennt:
                 this.Damage((int) (kp/16.0));
-                if(rnd<=5){
+                if(rnd<=15){
                     status = Status.NULL;
                     buff[0]+=2;
                 }
