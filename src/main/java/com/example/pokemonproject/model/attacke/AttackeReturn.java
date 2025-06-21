@@ -13,7 +13,7 @@ public class AttackeReturn {
     daneben daneben; //Attacke ging daneben (Enum = Wie? für GUI)
 
     public AttackeReturn(int gegdmg, int rück, int heil, int[] gegbuff, int[] ichbuff, Status status, boolean schreck, daneben daneben) {
-        this.daneben= daneben;
+        this.daneben = daneben;
         this.gegbuff = gegbuff;
         this.gegdmg = gegdmg;
         this.heil = heil;
@@ -22,38 +22,47 @@ public class AttackeReturn {
         this.schreck = schreck;
         this.status = status;
     }
-    public AttackeReturn(){
+
+    public AttackeReturn() {
         this.gegdmg = 0;
         this.rück = 0;
         this.heil = 0;
-        this.gegbuff = new int[] {0,0,0,0,0};
-        this.ichbuff = new int[] {0,0,0,0,0};
+        this.gegbuff = new int[]{0, 0, 0, 0, 0};
+        this.ichbuff = new int[]{0, 0, 0, 0, 0};
         this.status = Status.NULL;
         this.schreck = false;
-        this.daneben = daneben.Getroffen;
+        this.daneben = com.example.pokemonproject.model.attacke.daneben.Getroffen;
     }
-    public int getGegDmg(){
+
+    public int getGegDmg() {
         return gegdmg;
     }
-    public int getRück(){
+
+    public int getRück() {
         return rück;
     }
-    public int getHeil(){
+
+    public int getHeil() {
         return heil;
     }
-    public int[] getGegBuff(){
+
+    public int[] getGegBuff() {
         return gegbuff;
     }
-    public int[] getIchBuff(){
+
+    public int[] getIchBuff() {
         return ichbuff;
     }
-    public Status getStatus(){
+
+    public Status getStatus() {
         return status;
     }
-    public boolean getSchreck(){
+
+    public boolean getSchreck() {
         return schreck;
     }
-    public daneben getDaneben(){
+
+    public daneben getDaneben() {
         return daneben;
     }
 }

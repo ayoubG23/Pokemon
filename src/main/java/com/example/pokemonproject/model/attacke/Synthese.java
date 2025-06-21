@@ -5,17 +5,17 @@ import com.example.pokemonproject.model.pokemon.Status;
 import com.example.pokemonproject.model.pokemon.Type;
 
 //https://www.pokewiki.de/Synthese
-public class Synthese extends Attacke{
-    public Synthese(){
+public class Synthese extends Attacke {
+    public Synthese() {
         name = "Synthese";
-        beschreibung= "Mit Hilfe der Sonne werden KP erneuert. Im Kampf wird die Hälfte aller KP erneuert.";
+        beschreibung = "Mit Hilfe der Sonne werden KP erneuert. Im Kampf wird die Hälfte aller KP erneuert.";
         typ = Type.Pflanze;
         dmg = 0;
         genau = 100;
         AP = 5;
         restAP = 5;
-        buffI = new int[] {0,0,0,0,0};
-        buffD = new int[] {0,0,0,0,0};
+        buffI = new int[]{0, 0, 0, 0, 0};
+        buffD = new int[]{0, 0, 0, 0, 0};
         buffgenau = 0;
         spz = true;
         rück = 0;
@@ -23,13 +23,14 @@ public class Synthese extends Attacke{
         statusgenau = 0;
         schreckgenau = 0;
     }
+
     @Override
-    public AttackeReturn attacke(Pokemon ich, Pokemon du){
+    public AttackeReturn attacke(Pokemon ich, Pokemon du) {
         AttackeReturn erg = new AttackeReturn();
-        int rnd = (int)(Math.random()*101);
-        erg.heil = ich.getKP()/2;
-        if(ich.getStatus() == status.Paralysiert){
-            if(rnd>=50){
+        int rnd = (int) (Math.random() * 101);
+        erg.heil = ich.getKP() / 2;
+        if (ich.getStatus() == Status.Paralysiert) {
+            if (rnd >= 50) {
                 erg.daneben = daneben.Paralysiert;
                 erg.heil = 0;
             }
