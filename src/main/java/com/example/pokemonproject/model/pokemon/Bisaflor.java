@@ -6,6 +6,7 @@ import com.example.pokemonproject.model.attacke.*;
 public class Bisaflor extends Pokemon {
     public Bisaflor() {
         name = "Bisaflor";
+        dex = Dex.Bisaflor;
         typP = Type.Pflanze;
         typS = Type.Gift;
         kp = 187;

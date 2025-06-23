@@ -6,6 +6,7 @@ import com.example.pokemonproject.model.attacke.*;
 public class Turtok extends Pokemon {
     public Turtok() {
         name = "Turtok";
+        dex = Dex.Turtok;
         typP = Type.Wasser;
         typS = Type.NULL;
         kp = 186;

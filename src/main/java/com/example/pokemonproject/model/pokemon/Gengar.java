@@ -6,6 +6,7 @@ import com.example.pokemonproject.model.attacke.*;
 public class Gengar extends Pokemon {
     public Gengar() {
         name = "Gengar";
+        dex = Dex.Gengar;
         typP = Type.Geist;
         typS = Type.Gift;
         kp = 167;

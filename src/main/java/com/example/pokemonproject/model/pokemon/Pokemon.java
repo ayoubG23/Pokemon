@@ -7,6 +7,7 @@ public abstract class Pokemon {
      *
      */
     String name;
+    Dex dex;
     Type typP; //Primärtyp
     Type typS; //Sekundärtyp
 
@@ -181,6 +182,8 @@ public abstract class Pokemon {
     public Status getStatus() {
         return status;
     }
+
+    public Dex getDex(){ return dex; }
 
     /*
     public Attacke getAt3(){
