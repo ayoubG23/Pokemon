@@ -17,7 +17,7 @@ public class Bisaflor extends Pokemon {
         init = 145;
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
-        at = new Attacke[]{new Matschbombe(), new Blaettersturm(), new Schlafpuder(), new Synthese()};
+        attacks = new Attacke[]{new Matschbombe(), new Blaettersturm(), new Schlafpuder(), new Synthese()};
         bild1 = ".../bisaflor1.png oder so";
     }
 }

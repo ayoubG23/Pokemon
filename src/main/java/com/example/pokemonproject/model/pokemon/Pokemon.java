@@ -23,7 +23,7 @@ public abstract class Pokemon {
     boolean tod;
     Status status;
 
-    Attacke[] at;
+    Attacke[] attacks;
     // Attacke at3;
     // Attacke at4;
 
@@ -174,8 +174,12 @@ public abstract class Pokemon {
         return leben;
     }
 
-    public Attacke[] getAt() {
-        return at;
+    public Attacke[] getAttacks() {
+        return attacks;
+    }
+
+    public Attacke getAttack(int num) {
+        return attacks[num];
     }
 
     public Status getStatus() {

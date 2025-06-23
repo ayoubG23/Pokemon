@@ -17,7 +17,7 @@ public class Turtok extends Pokemon {
         init = 143;
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
-        at = new Attacke[]{new Hydropumpe(), new Biss(), new Hausbruch(), new Fontraenen()};
+        attacks = new Attacke[]{new Hydropumpe(), new Biss(), new Hausbruch(), new Fontraenen()};
         bild1 = ".../turtok1.png oder so";
     }
 }

@@ -52,18 +52,18 @@ public class Test {
             System.out.println("Pokemon 1 KP: " + eins.getLeben() + " Pokemon 2 KP: " + zwei.getLeben());
             System.out.println("Wähle Attacke Pokemon 1:");
             for (int i = 0; i < 4; i++) {
-                System.out.println(i + ": " + eins.getAt()[i].getName() + " Rest AP: " + eins.getAt()[i].getRestAP() + " Typ: " + eins.getAt()[i].getTyp().toString());
+                System.out.println(i + ": " + eins.getAttacks()[i].getName() + " Rest AP: " + eins.getAttacks()[i].getRestAP() + " Typ: " + eins.getAttacks()[i].getTyp().toString());
             }
             ateins = scan.nextInt();
             System.out.println("Wähle Attacke Pokemon 2:");
             for (int i = 0; i < 4; i++) {
-                System.out.println(i + ": " + zwei.getAt()[i].getName() + " Rest AP: " + zwei.getAt()[i].getRestAP() + " Typ: " + zwei.getAt()[i].getTyp().toString());
+                System.out.println(i + ": " + zwei.getAttacks()[i].getName() + " Rest AP: " + zwei.getAttacks()[i].getRestAP() + " Typ: " + zwei.getAttacks()[i].getTyp().toString());
             }
             atzwei = scan.nextInt();
             //Im richtigen Spiel ist bei gleicher Initiative 50/50
             if (eins.getInit() >= zwei.getInit()) {
-                if (eins.getAt()[ateins].use()) {
-                    atret = eins.getAt()[ateins].attacke(eins, zwei);
+                if (eins.getAttacks()[ateins].use()) {
+                    atret = eins.getAttacks()[ateins].attacke(eins, zwei);
                 } else {
                     System.out.println("Keine AP, Pokemon 1");
                 }
@@ -72,8 +72,8 @@ public class Test {
                 //
                 if (!schreck) {
 
-                    if (zwei.getAt()[atzwei].use()) {
-                        atret = zwei.getAt()[atzwei].attacke(zwei, eins);
+                    if (zwei.getAttacks()[atzwei].use()) {
+                        atret = zwei.getAttacks()[atzwei].attacke(zwei, eins);
                     } else {
                         System.out.println("Keine AP, Pokemon 2");
                     }
@@ -83,8 +83,8 @@ public class Test {
                     System.out.println(zwei.getName() + " ist zurückgeschreckt!");
                 }
             } else {
-                if (zwei.getAt()[atzwei].use()) {
-                    atret = zwei.getAt()[atzwei].attacke(zwei, eins);
+                if (zwei.getAttacks()[atzwei].use()) {
+                    atret = zwei.getAttacks()[atzwei].attacke(zwei, eins);
                 } else {
                     System.out.println("Keine AP, Pokemon 2");
                 }
@@ -92,8 +92,8 @@ public class Test {
                 schreck = useAttacke(atret, zwei, eins);
                 //
                 if (!schreck) {
-                    if (eins.getAt()[ateins].use()) {
-                        atret = eins.getAt()[ateins].attacke(eins, zwei);
+                    if (eins.getAttacks()[ateins].use()) {
+                        atret = eins.getAttacks()[ateins].attacke(eins, zwei);
                     } else {
                         System.out.println("Keine AP.");
                     }
@@ -143,6 +143,6 @@ public class Test {
         }
         return false;
     }
-
+ 
 
 }

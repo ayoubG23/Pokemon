@@ -33,16 +33,14 @@ public class BattleView {
 
         // Top HP info
         HBox hpInfo = new HBox(20, new VBox(new Label(p1.getName()), p1HP), new VBox(new Label(p2.getName()), p2HP));
-        updateHP();
+        updateHpDisplay();
 
         // Attack buttons
         VBox attackButtons = new VBox(5);
         for (int i = 0; i < 4; i++) {
-            int idx = i;
-            Button btn = new Button(p1.getAt()[i].getName());
-            btn.setOnAction(e -> {
-                useAttack(idx);
-            });
+            Attacke attack = p1.getAttack(i);
+            Button btn = new Button(attack.getName());
+            btn.setOnAction(_ -> useAttack(attack));
             attackButtons.getChildren().add(btn);
         }
 
@@ -74,8 +72,7 @@ public class BattleView {
         return imageView;
     }
 
-    private void useAttack(int attackIndex) {
-        Attacke attack = p1.getAt()[attackIndex];
+    private void useAttack(Attacke attack) {
         if (!attack.use()) {
             log.appendText(p1.getName() + " has no AP for this attack.\n");
             return;
@@ -86,7 +83,7 @@ public class BattleView {
         if (result.getDaneben() != daneben.Getroffen) {
             log.appendText("Attack result: " + result.getDaneben() + "\n");
         }
-        updateHP();
+        updateHpDisplay();
 
         // Check for end
         if (p2.getTod()) {
@@ -94,7 +91,7 @@ public class BattleView {
         }
     }
 
-    private void updateHP() {
+    private void updateHpDisplay() {
         p1HP.setText("HP: " + p1.getLeben());
         p2HP.setText("HP: " + p2.getLeben());
     }
