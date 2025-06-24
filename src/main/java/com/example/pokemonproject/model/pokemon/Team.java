@@ -78,8 +78,14 @@ public class Team {
     public Pokemon getAktuell(){
         return aktuell;
     }
-    public void setAktuell(Pokemon aktuell){
-        this.aktuell = aktuell;
+    public boolean setAktuell(Dex dex){
+        for(int i = 0; i < 4; i++){
+            if(pokemons[i] != null && pokemons[i].getDex()==dex){
+                aktuell = pokemons[i];
+                return true;
+            }
+        }
+        return false;
     }
     public boolean isTod(){
         return tod;
