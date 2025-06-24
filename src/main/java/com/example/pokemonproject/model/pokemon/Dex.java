@@ -11,4 +11,11 @@ public enum Dex { Bisaflor, Glurak, Turtok, Gengar;
             default -> null;
         };
     }
+    public static Pokemon newPokemon(int i){
+        return newPokemon(Dex.values()[i]);
+    }
+
+    public static int size() {
+        return Dex.values().length;
+    }
 }
