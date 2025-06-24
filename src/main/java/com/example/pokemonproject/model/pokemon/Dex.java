@@ -15,6 +15,14 @@ public enum Dex { Bisaflor, Glurak, Turtok, Gengar;
         return newPokemon(Dex.values()[i]);
     }
 
+    public int getInt(Dex dex){
+        return dex.ordinal();
+    }
+
+    public Dex getDex(int i){
+        return Dex.values()[i];
+    }
+
     public static int size() {
         return Dex.values().length;
     }
