@@ -29,11 +29,16 @@ public class Synthese extends Attacke {
         AttackeReturn erg = new AttackeReturn();
         int rnd = (int) (Math.random() * 101);
         erg.heil = ich.getKP() / 2;
+        erg.daneben = daneben.Getroffen;
         if (ich.getStatus() == Status.Paralysiert) {
             if (rnd >= 50) {
                 erg.daneben = daneben.Paralysiert;
                 erg.heil = 0;
             }
+        }
+        if(ich.getStatus()== Status.Schlaf){
+            erg.heil = 0;
+            erg.daneben = daneben.Schlaf;
         }
         return erg;
     }

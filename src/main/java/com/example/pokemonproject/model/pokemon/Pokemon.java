@@ -77,6 +77,10 @@ public abstract class Pokemon {
         }
     }
 
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
     public void rundeStatus() {
         int rnd = (int) (Math.random() * 101);
         switch (status) {
