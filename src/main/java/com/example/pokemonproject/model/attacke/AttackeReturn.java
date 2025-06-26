@@ -31,7 +31,7 @@ public class AttackeReturn {
         this.ichbuff = new int[]{0, 0, 0, 0, 0};
         this.status = Status.NULL;
         this.schreck = false;
-        this.daneben = daneben.Ungenauigkeit;
+        this.daneben = daneben.Getroffen;
     }
 
     public int getGegDmg() {

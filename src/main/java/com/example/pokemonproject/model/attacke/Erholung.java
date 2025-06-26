@@ -28,6 +28,7 @@ public class Erholung extends Attacke {
     public AttackeReturn attacke(Pokemon ich, Pokemon du) {
         AttackeReturn erg = new AttackeReturn();
         int rnd = (int) (Math.random() * 101);
+        erg.daneben = daneben.KeineWirkung;
         if(ich.getStatus() != Status.Schlaf && ich.getKP() != ich.getLeben()) {
             erg.heil = ich.getKP();
             ich.setStatus(Status.Schlaf);
