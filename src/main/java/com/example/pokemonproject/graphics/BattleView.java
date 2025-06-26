@@ -14,6 +14,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -53,20 +54,24 @@ public class BattleView {
     }
 
     public VBox createContent() {
-        VBox root = new VBox(10);
-        root.setPadding(new Insets(15));
+        // Background image
+        ImageView bgView = getBackgroundView();
+
+        // Main content (foreground)
+        VBox foreground = new VBox(10);
+        foreground.setPadding(new Insets(15));
 
         // HP Info
         VBox p1Box = new VBox(p1NameLabel, p1HPLabel, p1HPBar);
         VBox p2Box = new VBox(p2NameLabel, p2HPLabel, p2HPBar);
-        HBox hpInfo = new HBox(40, p1Box, p2Box);
+        HBox hpInfo = new HBox(500, p1Box, p2Box);
 
         // Pokémon Images
         p1ImageView.setFitWidth(150);
         p1ImageView.setPreserveRatio(true);
         p2ImageView.setFitWidth(150);
         p2ImageView.setPreserveRatio(true);
-        HBox imageRow = new HBox(40, p1ImageView, p2ImageView);
+        HBox imageRow = new HBox(450, p1ImageView, p2ImageView);
 
         // Attack buttons
         VBox attackButtonBox = new VBox(5);
@@ -85,27 +90,36 @@ public class BattleView {
         log.setEditable(false);
         log.setPrefHeight(200);
 
-        // Initial load
+        // Update UI with initial Pokémon
         updatePokemonDisplay();
         updateAttackButtons();
 
-        // Background
-        ImageView bgView = getBackgroundView();
-
-        root.getChildren().addAll(hpInfo, imageRow,
+        // Combine into foreground layout
+        foreground.getChildren().addAll(
+                hpInfo,
+                imageRow,
                 new Label("Choose Attack for " + getP1().getName() + ":"),
-                attackButtonBox, switchButton,
-                new Label("Battle Log:"), log, bgView);
+                attackButtonBox,
+                switchButton,
+                new Label("Battle Log:"),
+                log
+        );
 
+        // Stack background and foreground
+        StackPane stack = new StackPane(bgView, foreground);
+
+        // Wrap in VBox in case you want to add menus/toolbars later
+        VBox root = new VBox(stack);
         return root;
     }
+
 
     private ImageView getBackgroundView() {
         URL url = getClass().getResource("/images/background.png");
         if (url == null) return new ImageView();
         ImageView imageView = new ImageView(new Image(url.toExternalForm()));
         imageView.setFitWidth(800);
-        imageView.setFitHeight(600);
+        imageView.setFitHeight(1000);
         imageView.setPreserveRatio(true);
         return imageView;
     }
