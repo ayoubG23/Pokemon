@@ -56,7 +56,6 @@ public class BattleView {
     public VBox createContent() {
         // Background image
         ImageView bgView = getBackgroundView();
-
         // Main content (foreground)
         VBox foreground = new VBox(10);
         foreground.setPadding(new Insets(15));
