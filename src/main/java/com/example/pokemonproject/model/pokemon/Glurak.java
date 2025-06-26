@@ -6,6 +6,7 @@ import com.example.pokemonproject.model.attacke.*;
 public class Glurak extends Pokemon {
     public Glurak() {
         name = "Glurak";
+        dex = Dex.Glurak;
         typP = Type.Feuer;
         typS = Type.Flug;
         kp = 185;
