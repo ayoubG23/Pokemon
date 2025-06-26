@@ -11,9 +11,7 @@ public class StartGame extends Application {
     }
 
     @Override
-    public void start(Stage stage) {
-        stage.setTitle("Pokémon Battle Game");
-        stage.setScene(SelectionView.createSelectionScene(stage));
-        stage.show();
+    public void start(Stage primaryStage) {
+        new SelectionView().show(primaryStage);
     }
 }

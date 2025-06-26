@@ -16,157 +16,220 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class BattleView {
-
-    private final Pokemon p1;
-    private final Pokemon p2;
-
     private final TextArea log = new TextArea();
-    private final Label p1HPLabel = new Label("HP1");
-    private final Label p2HPLabel = new Label("HP2");
+    private final Label p1HPLabel = new Label();
+    private final Label p2HPLabel = new Label();
+    private final Label p1NameLabel = new Label();
+    private final Label p2NameLabel = new Label();
     private final ProgressBar p1HPBar = new ProgressBar();
     private final ProgressBar p2HPBar = new ProgressBar();
-    private final VBox attackButtons = new VBox(5);
+    private final ImageView p1ImageView = new ImageView();
+    private final ImageView p2ImageView = new ImageView();
 
-    public BattleView(Pokemon p1, Pokemon p2) {
-        this.p1 = p1;
-        this.p2 = p2;
+    private final List<Pokemon> p1Team;
+    private final List<Pokemon> p2Team;
+    private int p2Active = 0;
+    private int p1Active = 0;
+
+    private VBox attackButtons;
+
+    public BattleView(List<Pokemon> p1Team, List<Pokemon> p2Team) {
+        this.p1Team = p1Team;
+        this.p2Team = p2Team;
+    }
+
+    private Pokemon getP1() {
+        return p1Team.get(p1Active);
+    }
+
+    private Pokemon getP2() {
+        return p2Team.get(p2Active);
     }
 
     public VBox createContent() {
         VBox root = new VBox(10);
         root.setPadding(new Insets(15));
 
-        // HP section
-        VBox p1Box = new VBox(new Label(p1.getName()), p1HPLabel, p1HPBar);
-        VBox p2Box = new VBox(new Label(p2.getName()), p2HPLabel, p2HPBar);
-        HBox hpInfo = new HBox(20, p1Box, p2Box);
-        updateHpDisplay();
+        // HP Info
+        VBox p1Box = new VBox(p1NameLabel, p1HPLabel, p1HPBar);
+        VBox p2Box = new VBox(p2NameLabel, p2HPLabel, p2HPBar);
+        HBox hpInfo = new HBox(40, p1Box, p2Box);
 
-        // Pokémon sprites
-        ImageView p1Sprite = getPokemonImage(p1);
-        ImageView p2Sprite = getPokemonImage(p2);
-        HBox sprites = new HBox(50, p1Sprite, p2Sprite);
-        sprites.setPadding(new Insets(10));
+        // Pokémon Images
+        p1ImageView.setFitWidth(150);
+        p1ImageView.setPreserveRatio(true);
+        p2ImageView.setFitWidth(150);
+        p2ImageView.setPreserveRatio(true);
+        HBox imageRow = new HBox(40, p1ImageView, p2ImageView);
 
-        // Attack Buttons (for p1)
+        // Attack buttons
+        attackButtons = new VBox(5);
         for (int i = 0; i < 4; i++) {
-            Attacke attack = p1.getAttack(i);
-            Button btn = new Button(attack.getName());
-            btn.setOnAction(_ -> useAttack(attack));
+            int index = i;
+            Button btn = new Button();
+            btn.setOnAction(_ -> {
+                useAttack(getP1().getAttack(index));
+                aiTurn();
+            });
             attackButtons.getChildren().add(btn);
         }
 
-        // Battle Log
+        // Switch Button
+        Button switchButton = new Button("Switch Pokémon");
+        switchButton.setOnAction(_ -> {
+            switchP1Pokemon();
+            aiTurn(); // AI should act after player switch
+        });
+
+        // Log
         log.setEditable(false);
-        log.setPrefHeight(300);
+        log.setPrefHeight(200);
+
+        // Load initial state
+        updatePokemonDisplay();
+        updateAttackButtons();
 
         // Background
-        ImageView background = getBackgroundImage();
+        ImageView bgView = getBackgroundView();
 
-        root.getChildren().addAll(
-                hpInfo,
-                sprites,
-                new Label("Choose Attack for " + p1.getName() + ":"),
-                attackButtons,
-                new Label("Battle Log:"),
-                log,
-                background
-        );
+        root.getChildren().addAll(hpInfo, imageRow,
+                new Label("Choose Attack for " + getP1().getName() + ":"),
+                attackButtons, switchButton,
+                new Label("Battle Log:"), log, bgView);
 
         return root;
     }
 
-    private void useAttack(Attacke attack) {
-        if (p1.getTod() || p2.getTod()) return;
-
-        if (!attack.use()) {
-            log.appendText(p1.getName() + " has no AP for this attack.\n");
-            return;
+    private ImageView getBackgroundView() {
+        URL url = getClass().getResource("/images/background.png");
+        ImageView imageView = new ImageView();
+        if (url != null) {
+            imageView.setImage(new Image(url.toExternalForm()));
         }
-
-        log.appendText(">> Player Turn:\n");
-        performAttack(p1, p2, attack);
-
-        if (p2.getTod()) {
-            log.appendText(p2.getName() + " fainted! You win.\n");
-            disableAttackButtons();
-            return;
-        }
-
-        log.appendText(">> AI Turn:\n");
-        performAIAttack();
+        imageView.setFitWidth(800);
+        imageView.setFitHeight(600);
+        imageView.setPreserveRatio(true);
+        return imageView;
     }
 
-    private void performAttack(Pokemon attacker, Pokemon defender, Attacke attack) {
-        AttackeReturn result = attack.attacke(attacker, defender);
-        Test.useAttacke(result, attacker, defender);
-        log.appendText(attacker.getName() + " used " + attack.getName() + "!\n");
+    private void useAttack(Attacke attack) {
+        if (!attack.use()) {
+            log.appendText(getP1().getName() + " has no AP for this attack.\n");
+            return;
+        }
+        AttackeReturn result = attack.attacke(getP1(), getP2());
+        Test.useAttacke(result, getP1(), getP2());
+        log.appendText(getP1().getName() + " used " + attack.getName() + "!\n");
 
         if (result.getDaneben() != daneben.Getroffen) {
             log.appendText("Attack result: " + result.getDaneben() + "\n");
         }
 
-        updateHpDisplay();
+        checkP2Faint();
+
+        updatePokemonDisplay();
     }
 
-    private void performAIAttack() {
-        List<Attacke> usable = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            Attacke atk = p2.getAttack(i);
-            if (atk.use()) usable.add(atk);
-        }
+    private void aiTurn() {
+        if (getP2().getTod()) return;
 
-        if (usable.isEmpty()) {
-            log.appendText(p2.getName() + " has no attacks left!\n");
+        Attacke attack = chooseRandomAttack(getP2());
+        if (attack == null || !attack.use()) {
+            log.appendText(getP2().getName() + " has no usable attack!\n");
             return;
         }
 
-        Attacke aiAttack = usable.get(new Random().nextInt(usable.size()));
-        performAttack(p2, p1, aiAttack);
+        AttackeReturn result = attack.attacke(getP2(), getP1());
+        Test.useAttacke(result, getP2(), getP1());
+        log.appendText(getP2().getName() + " used " + attack.getName() + "!\n");
 
-        if (p1.getTod()) {
-            log.appendText(p1.getName() + " fainted! Game Over.\n");
-            disableAttackButtons();
+        if (result.getDaneben() != daneben.Getroffen) {
+            log.appendText("Attack result: " + result.getDaneben() + "\n");
+        }
+
+        checkP1Faint();
+
+        updatePokemonDisplay();
+    }
+
+    private Attacke chooseRandomAttack(Pokemon p) {
+        List<Attacke> attacks = List.of(p.getAttacks());
+        Random rand = new Random();
+        for (int i = 0; i < attacks.size(); i++) {
+            int index = rand.nextInt(attacks.size());
+            Attacke attack = attacks.get(index);
+            if (attack.getAP() > 0) return attack;
+        }
+        return null;
+    }
+
+    private void switchP1Pokemon() {
+        int next = (p1Active + 1) % p1Team.size();
+        if (!p1Team.get(next).getTod()) {
+            p1Active = next;
+            log.appendText("Player 1 switched to " + getP1().getName() + "\n");
+            updatePokemonDisplay();
+            updateAttackButtons();
+        } else {
+            log.appendText(getP1().getName() + " is fainted and can't be switched in!\n");
         }
     }
 
-    private void updateHpDisplay() {
-        p1HPLabel.setText("HP: " + p1.getLeben() + "/" + p1.getKP());
-        p2HPLabel.setText("HP: " + p2.getLeben() + "/" + p2.getKP());
-
-        p1HPBar.setProgress(p1.getLeben() / (double) p1.getKP());
-        p2HPBar.setProgress(p2.getLeben() / (double) p2.getKP());
-    }
-
-    private void disableAttackButtons() {
-        attackButtons.setDisable(true);
-    }
-
-    private ImageView getPokemonImage(Pokemon pokemon) {
-        String imageName = pokemon.getName().toLowerCase() + ".png";
-        URL url = getClass().getResource("/images/" + imageName);
-        if (url == null) {
-            System.err.println("Image not found for: " + pokemon.getName());
-            return new ImageView();
+    private void checkP2Faint() {
+        if (getP2().getTod()) {
+            log.appendText(getP2().getName() + " fainted!\n");
+            for (int i = 0; i < p2Team.size(); i++) {
+                if (i != p2Active && !p2Team.get(i).getTod()) {
+                    p2Active = i;
+                    log.appendText("AI switched to " + getP2().getName() + "\n");
+                    break;
+                }
+            }
         }
-        ImageView imageView = new ImageView(new Image(url.toExternalForm()));
-        imageView.setFitWidth(150);
-        imageView.setPreserveRatio(true);
-        return imageView;
     }
 
-    private ImageView getBackgroundImage() {
-        URL url = getClass().getResource("/images/background.png");
-        if (url == null) throw new IllegalStateException("Background image not found.");
-        ImageView imageView = new ImageView(new Image(url.toExternalForm()));
-        imageView.setFitWidth(800);
-        imageView.setFitHeight(600);
-        imageView.setPreserveRatio(true);
-        return imageView;
+    private void checkP1Faint() {
+        if (getP1().getTod()) {
+            log.appendText(getP1().getName() + " fainted!\n");
+            for (int i = 0; i < p1Team.size(); i++) {
+                if (i != p1Active && !p1Team.get(i).getTod()) {
+                    p1Active = i;
+                    log.appendText("Player switched to " + getP1().getName() + "\n");
+                    updateAttackButtons();
+                    break;
+                }
+            }
+        }
+    }
+
+    private void updatePokemonDisplay() {
+        p1NameLabel.setText(getP1().getName());
+        p2NameLabel.setText(getP2().getName());
+
+        p1HPLabel.setText("HP: " + getP1().getLeben());
+        p2HPLabel.setText("HP: " + getP2().getLeben());
+
+        p1HPBar.setProgress(getP1().getLeben() / (double) getP1().getKP());
+        p2HPBar.setProgress(getP2().getLeben() / (double) getP2().getKP());
+
+        p1ImageView.setImage(getPokemonImage(getP1()));
+        p2ImageView.setImage(getPokemonImage(getP2()));
+    }
+
+    private void updateAttackButtons() {
+        for (int i = 0; i < 4; i++) {
+            Button btn = (Button) attackButtons.getChildren().get(i);
+            btn.setText(getP1().getAttack(i).getName());
+        }
+    }
+
+    private Image getPokemonImage(Pokemon p) {
+        String name = p.getName().toLowerCase();
+        URL url = getClass().getResource("/images/" + name + ".png");
+        return (url != null) ? new Image(url.toExternalForm()) : null;
     }
 }
