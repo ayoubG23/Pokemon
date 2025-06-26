@@ -1,12 +1,13 @@
 package com.example.pokemonproject.model.pokemon;
 
-public enum Dex { Bisaflor, Glurak, Turtok, Gengar;
+public enum Dex { Bisaflor, Glurak, Turtok, Gengar, Dragoran;
     public static Pokemon newPokemon(Dex dex){
         return switch (dex) {
             case Bisaflor -> new Bisaflor();
             case Glurak -> new Glurak();
             case Turtok -> new Turtok();
             case Gengar -> new Gengar();
+            case Dragoran ->  new Dragoran();
             //...
             default -> null;
         };

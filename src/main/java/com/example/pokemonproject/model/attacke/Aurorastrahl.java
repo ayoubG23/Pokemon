@@ -17,7 +17,7 @@ public class Aurorastrahl extends Attacke {
         buffD = new int[]{-1, 0, 0, 0, 0};
         buffgenau = 20;
         spz = true;
-        rück = 25;
+        rück = 0;
         status = Status.NULL;
         statusgenau = 0;
         schreckgenau = 0;
