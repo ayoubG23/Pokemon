@@ -118,8 +118,8 @@ public class BattleView {
         URL url = getClass().getResource("/images/background.png");
         if (url == null) return new ImageView();
         ImageView imageView = new ImageView(new Image(url.toExternalForm()));
-        imageView.setFitWidth(800);
-        imageView.setFitHeight(1000);
+        imageView.setFitWidth(1200);
+        imageView.setFitHeight(1200);
         imageView.setPreserveRatio(true);
         return imageView;
     }
