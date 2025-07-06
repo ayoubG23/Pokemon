@@ -19,7 +19,7 @@ public class Gengar extends Pokemon {
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
         attacks = new Attacke[]{new Spukball(), new Finsteraura(), new Matschbombe(), new Hypnose()};
-        bild1 = "images/gengar1.png";
-        bild2 = "images/gengar2.png";
+        bild1 = "/images/gengar1.png";
+        bild2 = "/images/gengar2.png";
     }
 }

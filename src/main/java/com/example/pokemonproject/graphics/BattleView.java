@@ -129,7 +129,7 @@ public class BattleView {
     private void useAttack(Attacke attack) {
         if (gameOver) return;
         if(p1Team.getAktuell().getTod()){
-            log.appendText("Bitte wechsele noch ein anderes Pokemon ein!");
+            log.appendText("Bitte wechsele noch ein anderes Pokemon ein!\n");
             return;
         }
         if (!attack.use()) {
@@ -139,32 +139,94 @@ public class BattleView {
 
         Bot.Zug zug = bot.aiTurn(p1Team.getAktuell());
         if(zug == null) return;
-        if(zug.isWecksel()){
-            if(p2Team.hasPokemon(zug.getDex())){
+        if(zug.isWecksel()) {
+            if (p2Team.hasPokemon(zug.getDex())) {
                 p2Team.setAktuell(zug.getDex());
                 p2Team.getAktuell().eingewechselt();
                 updatePokemonDisplay();
-                log.appendText("Gegner wechselt zu "+p2Team.getAktuell().getName()+"\n");
+                log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
                 //sleep()
                 AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
                 attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
                 p1Team.getAktuell().rundeStatus();
                 p2Team.getAktuell().rundeStatus();
-                /*
-                falls pokemom von gegner tod dann wechseln -> bot.wechsel() oder so
-                 */
-                return;
+                if (p2Team.getAktuell().getTod()){
+                    if (p2Team.checkTod()) {
+                        endGame(true);
+                    }
+                    Pokemon wechsel = bot.wechsel(getP1());
+                    p2Team.setAktuell(wechsel.getDex());
+                    p2Team.getAktuell().eingewechselt();
+                    updatePokemonDisplay();
+                    log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+                }
+            }
+            return;
+        }
+        if(p1Team.getAktuell().getInit()>=p2Team.getAktuell().getInit()){
+            AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
+            attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
+            if (p2Team.getAktuell().getTod()){
+                if (p2Team.checkTod()) {
+                    endGame(true);
+                }
+                Pokemon wechsel = bot.wechsel(getP1());
+                p2Team.setAktuell(wechsel.getDex());
+                p2Team.getAktuell().eingewechselt();
+                updatePokemonDisplay();
+                log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
             }else{
+                if(result.getSchreck()){
+                    log.appendText(getP2().getName()+ " schreckt zurück\n");
+                }else{
+                    result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
+                    attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
+                    if(p1Team.getAktuell().getTod()){
+                        if (p1Team.checkTod()) {
+                            endGame(false);
+                        }
+                        log.appendText("Wechsel dein Pokemon!\n");
+                        updatePokemonDisplay();
+                        updateAttackButtons();
+                    }
+                }
+            }
+        }else{
+            AttackeReturn result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
+            attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
+            if(p1Team.getAktuell().getTod()){
+                if (p1Team.checkTod()) {
+                    endGame(false);
+                }
+                log.appendText("Wechsel dein Pokemon!\n ");
+                p1Team.getAktuell().rundeStatus();
+                p2Team.getAktuell().rundeStatus();
+                updatePokemonDisplay();
                 return;
             }
+            if(result.getSchreck()){
+                log.appendText(getP1().getName()+ " schreckt zurück\n");
+            }else{
+                result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
+                attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
+                if (p2Team.getAktuell().getTod()){
+                    if (p2Team.checkTod()) {
+                        endGame(true);
+                    }
+                    Pokemon wechsel = bot.wechsel(getP1());
+                    p2Team.setAktuell(wechsel.getDex());
+                    p2Team.getAktuell().eingewechselt();
+                    updatePokemonDisplay();
+                    log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+                }
+            }
         }
-        /*
-        jetzt hier mit initative arbeiten
-         */
+        p1Team.getAktuell().rundeStatus();
+        p2Team.getAktuell().rundeStatus();
+        updatePokemonDisplay();
+        updateAttackButtons();
 
-
         /*
-        //NICHT SO MACHE :((
         if (!attack.use()) {
             log.appendText(getP1().getName() + " has no AP for this attack.\n");
             return;
@@ -215,19 +277,19 @@ public class BattleView {
                 ich.Heal(atret.getHeil());
                 return atret.getSchreck();
             case Paralysiert:
-                log.appendText(ich.getName() + " ist paralysiert und kann nicht angreifen.");
+                log.appendText(ich.getName() + " ist paralysiert und kann nicht angreifen.\n");
                 //sleep()
                 break;
             case Schlaf:
-                log.appendText(ich.getName() + " schläft tief und fest.");
+                log.appendText(ich.getName() + " schläft tief und fest.\n");
                 //sleep()
                 break;
             case Ungenauigkeit:
-                log.appendText("Die Attacke von " + ich.getName() + " ging daneben.");
+                log.appendText("Die Attacke von " + ich.getName() + " ging daneben.\n");
                 //sleep()
                 break;
             case KeineWirkung:
-                log.appendText("Die Attacke von " + ich.getName() + " hat keine Wirkung.");
+                log.appendText("Die Attacke von " + ich.getName() + " hat keine Wirkung.\n");
                 //sleep()
                 break;
             default:

@@ -29,7 +29,6 @@ public class Bot {
     }
 
     public Zug aiTurn(Pokemon geg){
-        int gegHel = geg.getLeben();
         int indexDex = 0;
         double calcD;
         double calcMax;
@@ -79,10 +78,51 @@ public class Bot {
         }
         //random attacke
         while(true){
-            rnd = (int) (rnd*4);
+            rnd = (int) (Math.random()*4);
             if(team.getAktuell().getAttacks()[rnd].getRestAP() >0){
                 return new Zug(team.getAktuell().getAttacks()[rnd], team.getAktuell().getDex(), false);
             }
+        }
+    }
+    public Pokemon wechsel(Pokemon geg){
+        int indexDex = 0;
+        double calcD;
+        double calcMax;
+        int calcMaxIndex;for(int i = 0; i<4; i++){
+            if(geg.getDex() == ordnung[i]){
+                indexDex = i;
+            }
+        }
+        int botDex = 0;
+        for(int i = 0; i<4; i++){
+            if(team.getAktuell().getDex() == team.getPokemons()[i].getDex()){
+                botDex = i;
+            }
+        }
+
+        calcMax = calc[botDex][indexDex][12]-calc[botDex][indexDex][13];
+        calcMaxIndex = botDex;
+        for (int j = 0; j < 4; j++) {
+            calcD = calc[j][indexDex][12]-calc[j][indexDex][13];
+            if (calcD > calcMax) {
+                calcMax = calcD;
+                calcMaxIndex = j;
+            }
+        }
+        if(calcMaxIndex != botDex && (double)team.getPokemons()[calcMaxIndex].getLeben()/team.getPokemons()[calcMaxIndex].getKP() > 0.3){
+            return team.getPokemons()[calcMaxIndex];
+        }else{
+            calcD = 0;
+            calcMax = 0;
+            calcMaxIndex = 0;
+            for (int j = 0; j < 4; j++) {
+                calcD = team.getPokemons()[j].getLeben();
+                if (calcD > calcMax) {
+                    calcMax = calcD;
+                    calcMaxIndex = j;
+                }
+            }
+            return team.getPokemons()[calcMaxIndex];
         }
     }
     public int getIntOrd(Dex dex){

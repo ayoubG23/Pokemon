@@ -19,7 +19,7 @@ public class Glurak extends Pokemon {
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
         attacks = new Attacke[]{new Flammenwurf(), new Luftschnitt(), new Drachenklaue(), new Inferno()};
-        bild1 = "images/glurak1.png";
-        bild2 = "images/glurak2.png";
+        bild1 = "/images/glurak1.png";
+        bild2 = "/images/glurak2.png";
     }
 }

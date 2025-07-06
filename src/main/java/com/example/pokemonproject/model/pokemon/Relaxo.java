@@ -19,7 +19,7 @@ public class Relaxo extends Pokemon {
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
         attacks = new Attacke[]{new Bodyslam(), new Schnarcher(), new Pferdestaerke(), new Erholung()};
-        bild1 = "images/relaxo1.png";
-        bild2 =  "images/relaxo2.png";
+        bild1 = "/images/relaxo1.png";
+        bild2 =  "/images/relaxo2.png";
     }
 }
