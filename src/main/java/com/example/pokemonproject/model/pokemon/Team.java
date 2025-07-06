@@ -6,15 +6,15 @@ public class Team {
     Pokemon aktuell;
     boolean tod;
 
-    Team(){
+    public Team(){
         pokemons = new Pokemon[4];
         aktuell = null;
         tod = false;
-        for(int i = 0; i < 6; i++){
+        for(int i = 0; i < 4; i++){
             pokemons[i] = null;
         }
     }
-    Team(Pokemon[] pokemons){
+    public Team(Pokemon[] pokemons){
         this.pokemons = pokemons;
         aktuell = pokemons[0];
         tod = false;
@@ -37,6 +37,14 @@ public class Team {
             }
         }
         return false;
+    }
+    public Pokemon getPokemon(Dex dex){
+        for(int i = 0; i < 4; i++){
+            if(pokemons[i] != null && pokemons[i].getDex()==dex){
+                return pokemons[i];
+            }
+        }
+        return null;
     }
 
     public boolean removePokemon(Dex d){
@@ -65,8 +73,8 @@ public class Team {
         return true;
     }
 
-    public void removePokemon(int stelle){
-
+    public int size(){
+        return 4;
     }
 
     public Pokemon[] getPokemons(){
@@ -87,6 +95,7 @@ public class Team {
         }
         return false;
     }
+    public Dex[] getDexs(){ return new Dex[]{pokemons[0].getDex(), pokemons[1].getDex(), pokemons[2].getDex(), pokemons[3].getDex()}; }
     public boolean isTod(){
         return tod;
     }

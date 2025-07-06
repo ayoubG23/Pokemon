@@ -25,11 +25,10 @@ public abstract class Pokemon {
     Status status;
 
     Attacke[] attacks;
-    // Attacke at3;
-    // Attacke at4;
 
-    String bild1; //bild vorne
-    //String bild 2; //bild von hinten
+
+    String bild1; //bild hinten
+    String bild2; //bild vorne
 
     public void Damage(int dmg) {
         leben = leben - dmg;
@@ -204,4 +203,5 @@ public abstract class Pokemon {
     public String getBild1() {
         return bild1;
     }
+    public String getBild2() { return bild2; }
 }

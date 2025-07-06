@@ -5,12 +5,12 @@ import com.example.pokemonproject.model.attacke.AttackeReturn;
 import com.example.pokemonproject.model.attacke.daneben;
 import com.example.pokemonproject.model.pokemon.Pokemon;
 import com.example.pokemonproject.model.pokemon.Test;
+import com.example.pokemonproject.model.pokemon.Team;
+import com.example.pokemonproject.model.pokemon.Dex;
+import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.List;
+import java.util.Objects;
 
 public class BattleView {
     private final TextArea log = new TextArea();
@@ -32,25 +33,27 @@ public class BattleView {
     private final ImageView p1ImageView = new ImageView();
     private final ImageView p2ImageView = new ImageView();
 
-    private final List<Pokemon> p1Team;
-    private final List<Pokemon> p2Team;
+    private final Team p1Team;
+    private final Team p2Team;
     private final Button[] attackButtons = new Button[4];
-    private final Button switchButton = new Button("Switch Pokémon");
-    private int p1Active = 0;
-    private int p2Active = 0;
+    //private final Button switchButton = new Button("Switch Pokémon");
+    private ComboBox<Dex> switchButton;
     private boolean gameOver = false;
+    private final Bot bot;
 
-    public BattleView(List<Pokemon> p1Team, List<Pokemon> p2Team) {
+    public BattleView(Team p1Team, Team p2Team) {
         this.p1Team = p1Team;
         this.p2Team = p2Team;
+        switchButton = new ComboBox<Dex>(FXCollections.observableArrayList(p1Team.getDexs()));
+        this.bot = new Bot(p2Team, p1Team);
     }
 
     private Pokemon getP1() {
-        return p1Team.get(p1Active);
+        return p1Team.getAktuell();
     }
 
     private Pokemon getP2() {
-        return p2Team.get(p2Active);
+        return p2Team.getAktuell();
     }
 
     public VBox createContent() {
@@ -83,7 +86,7 @@ public class BattleView {
         }
 
         // Switch Button
-        switchButton.setOnAction(_ -> switchP1Pokemon());
+        switchButton.setOnAction(_ -> switchP1Pokemon(switchButton.getValue()));
 
         // Log
         log.setEditable(false);
@@ -125,7 +128,43 @@ public class BattleView {
 
     private void useAttack(Attacke attack) {
         if (gameOver) return;
+        if(p1Team.getAktuell().getTod()){
+            log.appendText("Bitte wechsele noch ein anderes Pokemon ein!");
+            return;
+        }
+        if (!attack.use()) {
+            log.appendText(getP1().getName() + " has no AP for this attack.\n");
+            return;
+        }
 
+        Bot.Zug zug = bot.aiTurn(p1Team.getAktuell());
+        if(zug == null) return;
+        if(zug.isWecksel()){
+            if(p2Team.hasPokemon(zug.getDex())){
+                p2Team.setAktuell(zug.getDex());
+                p2Team.getAktuell().eingewechselt();
+                updatePokemonDisplay();
+                log.appendText("Gegner wechselt zu "+p2Team.getAktuell().getName()+"\n");
+                //sleep()
+                AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
+                attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
+                p1Team.getAktuell().rundeStatus();
+                p2Team.getAktuell().rundeStatus();
+                /*
+                falls pokemom von gegner tod dann wechseln -> bot.wechsel() oder so
+                 */
+                return;
+            }else{
+                return;
+            }
+        }
+        /*
+        jetzt hier mit initative arbeiten
+         */
+
+
+        /*
+        //NICHT SO MACHE :((
         if (!attack.use()) {
             log.appendText(getP1().getName() + " has no AP for this attack.\n");
             return;
@@ -160,8 +199,147 @@ public class BattleView {
 
         updatePokemonDisplay();
         aiTurn();
+         */
+
+    }
+    public boolean attackeAnwenden(AttackeReturn atret, Pokemon ich, Pokemon du){
+        switch (atret.getDaneben()) {
+            case Getroffen:
+                du.Damage(atret.getGegDmg());
+                ich.Damage(atret.getRück());
+                du.appBuff(atret.getGegBuff());
+                buffDisp(atret.getGegBuff(),du.getName());
+                ich.appBuff(atret.getIchBuff());
+                buffDisp(atret.getIchBuff(),ich.getName());
+                du.appStatus(atret.getStatus());
+                ich.Heal(atret.getHeil());
+                return atret.getSchreck();
+            case Paralysiert:
+                log.appendText(ich.getName() + " ist paralysiert und kann nicht angreifen.");
+                //sleep()
+                break;
+            case Schlaf:
+                log.appendText(ich.getName() + " schläft tief und fest.");
+                //sleep()
+                break;
+            case Ungenauigkeit:
+                log.appendText("Die Attacke von " + ich.getName() + " ging daneben.");
+                //sleep()
+                break;
+            case KeineWirkung:
+                log.appendText("Die Attacke von " + ich.getName() + " hat keine Wirkung.");
+                //sleep()
+                break;
+            default:
+                throw new AssertionError();
+        }
+        return false;
     }
 
+    public void buffDisp(int[] buff, String name){
+        if(buff[0] != 0){
+            switch(buff[0]){
+                case -2:
+                    log.appendText("Der Angriff von "+name+" sinkt stark!\n");
+                    //sleep()
+                    break;
+                case -1:
+                    log.appendText("Der Angriff von "+name+" sinkt.\n");
+                    //sleep()
+                    break;
+                    case 1:
+                        log.appendText("Der Angriff von "+name+" steigt.\n");
+                        //sleep()
+                        break;
+                        case 2:
+                            log.appendText("Der Angriff von "+name+" steigt stark.\n");
+                            //sleep()
+                            break;
+            }
+        }
+        if(buff[1] != 0){
+            switch(buff[1]){
+                case -2:
+                    log.appendText("Die Verteidigung von "+name+" sinkt stark!\n");
+                    //sleep()
+                    break;
+                case -1:
+                    log.appendText("Die Verteidigung von "+name+" sinkt.\n");
+                    //sleep()
+                    break;
+                case 1:
+                    log.appendText("Die Verteidigung von "+name+" steigt.\n");
+                    //sleep()
+                    break;
+                case 2:
+                    log.appendText("Die Verteidigung von "+name+" steigt stark.\n");
+                    //sleep()
+                    break;
+            }
+        }
+        if(buff[2] != 0){
+            switch(buff[2]){
+                case -2:
+                    log.appendText("Der Spezial-Angriff von "+name+" sinkt stark!\n");
+                    //sleep()
+                    break;
+                case -1:
+                    log.appendText("Der Spezial-Angriff von "+name+" sinkt.\n");
+                    //sleep()
+                    break;
+                case 1:
+                    log.appendText("Der Spezial-Angriff von "+name+" steigt.\n");
+                    //sleep()
+                    break;
+                case 2:
+                    log.appendText("Der Spezial-Angriff von "+name+" steigt stark.\n");
+                    //sleep()
+                    break;
+            }
+        }
+        if(buff[3] != 0){
+            switch(buff[3]){
+                case -2:
+                    log.appendText("Die Spezial-Verteidigung von "+name+" sinkt stark!\n");
+                    //sleep()
+                    break;
+                case -1:
+                    log.appendText("Die Spezial-Verteidigung von "+name+" sinkt.\n");
+                    //sleep()
+                    break;
+                case 1:
+                    log.appendText("Die Spezial-Verteidigung von "+name+" steigt.\n");
+                    //sleep()
+                    break;
+                case 2:
+                    log.appendText("Die Spezial-Verteidigung von "+name+" steigt stark.\n");
+                    //sleep()
+                    break;
+            }
+        }
+        if(buff[4] != 0){
+            switch(buff[4]){
+                case -2:
+                    log.appendText("Die Initiative von "+name+" sinkt stark!\n");
+                    //sleep()
+                    break;
+                case -1:
+                    log.appendText("Die Initiative von "+name+" sinkt.\n");
+                    //sleep()
+                    break;
+                case 1:
+                    log.appendText("Die Initiative von "+name+" steigt.\n");
+                    //sleep()
+                    break;
+                case 2:
+                    log.appendText("Die Initiative von "+name+" steigt stark.\n");
+                    //sleep()
+                    break;
+            }
+        }
+    }
+
+    /*
     private void aiTurn() {
         if (getP2().getTod() || gameOver) return;
 
@@ -199,17 +377,25 @@ public class BattleView {
         }
     }
 
-    private void switchP1Pokemon() {
-        if (gameOver) return;
+     */
 
-        int next = (p1Active + 1) % p1Team.size();
-        if (!p1Team.get(next).getTod()) {
-            p1Active = next;
-            log.appendText("Player 1 switched to " + getP1().getName() + "\n");
+    private boolean switchP1Pokemon(Dex dex) {
+        if (gameOver) return false;
+        Pokemon pokemon = p1Team.getPokemon(dex);
+        if (pokemon == null) {
+            log.appendText("Irgendetwas läuft hier schief :(\n");
+            return false;
+        }
+
+        if (!pokemon.getTod()) {
+            p1Team.setAktuell(dex);
+            log.appendText("Player 1 switched to " + p1Team.getAktuell().getName() + "\n");
             updatePokemonDisplay();
-            aiTurn();
+            //aiTurn();
+            return true;
         } else {
             log.appendText("That Pokémon is fainted and cannot be used!\n");
+            return false;
         }
     }
 
@@ -223,8 +409,16 @@ public class BattleView {
         p1HPBar.setProgress(Math.max(0, getP1().getLeben() / (double) getP1().getKP()));
         p2HPBar.setProgress(Math.max(0, getP2().getLeben() / (double) getP2().getKP()));
 
-        p1ImageView.setImage(getPokemonImage(getP1()));
-        p2ImageView.setImage(getPokemonImage(getP2()));
+        System.out.println("getP1(): " + getP1());
+        System.out.println("getP1().getBild1(): " + (getP1() != null ? getP1().getBild1() : "null"));
+        System.out.println("getClass().getResource(...): " +
+                (getP1() != null && getP1().getBild1() != null
+                        ? getClass().getResource(getP1().getBild1())
+                        : "null"));
+
+        p1ImageView.setImage(new Image(Objects.requireNonNull(getClass().getResource(getP1().getBild1())).toExternalForm()));
+        p2ImageView.setImage(new Image(Objects.requireNonNull(getClass().getResource(getP2().getBild2())).toExternalForm()));
+
 
         updateAttackButtons();
     }

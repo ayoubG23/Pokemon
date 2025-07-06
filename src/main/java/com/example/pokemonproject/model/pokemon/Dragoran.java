@@ -19,6 +19,7 @@ public class Dragoran extends Pokemon {
         buff = new double[]{0.0, 0.0, 0.0, 0.0, 0.0};
         status = Status.NULL;
         attacks = new Attacke[]{new Drachenstoss(), new Drachentanz(), new Orkan(), new Donnerschlag()};
-        bild1 = ".../dragoran1.png oder so";
+        bild1 = "images/dragoran1.png";
+        bild2 = "images/dragoran2.png";
     }
 }
