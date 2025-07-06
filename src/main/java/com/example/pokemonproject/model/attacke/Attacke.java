@@ -42,7 +42,7 @@ public abstract class Attacke {
 
             erg.daneben = (Type.angriff(typ, du.getTypP()) == 0) || (Type.angriff(typ, du.getTypS()) == 0) ? daneben.KeineWirkung : daneben.Ungenauigkeit;
         }
-        System.out.println(this.name+ " dmg: " + erg.gegdmg + " getroffen: " + erg.daneben.toString() + "\n"+ (Type.angriff(typ, du.getTypP()) == 0) + " " + (Type.angriff(typ, du.getTypS()) == 0));
+        //System.out.println(this.name+ " dmg: " + erg.gegdmg + " getroffen: " + erg.daneben.toString() + "\n"+ (Type.angriff(typ, du.getTypP()) == 0) + " " + (Type.angriff(typ, du.getTypS()) == 0));
         //rückstoß
         erg.rück = rnd <= genau ? (int) ((double) erg.gegdmg * rück / 100.0) : 0;
         //HeilAttacken mit @Override
