@@ -34,12 +34,15 @@ public abstract class Attacke {
         AttackeReturn erg = new AttackeReturn();
         erg.daneben = daneben.Getroffen;
         //https://www.pokewiki.de/Schaden
-        if (rnd <= genau || Type.angriff(typ, du.getTypP()) == 0 || Type.angriff(typ, du.getTypS()) == 0) {
+
+        if (rnd <= genau && Type.angriff(typ, du.getTypP()) != 0 && Type.angriff(typ, du.getTypS()) != 0) {
             erg.gegdmg = (int) ((double) (22 * dmg * (spz ? ich.getSpAng() : ich.getAng())) / (double) (50 * (spz ? du.getSpVer() : du.getVer())) * (ich.getTypP() == typ ? 1.5 : 1) * Type.angriff(typ, du.getTypP()) * Type.angriff(typ, du.getTypS()));
         } else {
             erg.gegdmg = 0;
-            erg.daneben = Type.angriff(typ, du.getTypP()) == 0 || Type.angriff(typ, du.getTypS()) == 0 ? daneben.KeineWirkung : daneben.Ungenauigkeit;
+
+            erg.daneben = (Type.angriff(typ, du.getTypP()) == 0) || (Type.angriff(typ, du.getTypS()) == 0) ? daneben.KeineWirkung : daneben.Ungenauigkeit;
         }
+        System.out.println(this.name+ " dmg: " + erg.gegdmg + " getroffen: " + erg.daneben.toString() + "\n"+ (Type.angriff(typ, du.getTypP()) == 0) + " " + (Type.angriff(typ, du.getTypS()) == 0));
         //rückstoß
         erg.rück = rnd <= genau ? (int) ((double) erg.gegdmg * rück / 100.0) : 0;
         //HeilAttacken mit @Override
