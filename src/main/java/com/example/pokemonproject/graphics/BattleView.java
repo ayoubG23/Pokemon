@@ -3,10 +3,7 @@ package com.example.pokemonproject.graphics;
 import com.example.pokemonproject.model.attacke.Attacke;
 import com.example.pokemonproject.model.attacke.AttackeReturn;
 import com.example.pokemonproject.model.attacke.daneben;
-import com.example.pokemonproject.model.pokemon.Pokemon;
-import com.example.pokemonproject.model.pokemon.Test;
-import com.example.pokemonproject.model.pokemon.Team;
-import com.example.pokemonproject.model.pokemon.Dex;
+import com.example.pokemonproject.model.pokemon.*;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -273,7 +270,7 @@ public class BattleView {
                 buffDisp(atret.getGegBuff(),du.getName());
                 ich.appBuff(atret.getIchBuff());
                 buffDisp(atret.getIchBuff(),ich.getName());
-                if(du.getStatus()!=atret.getStatus()){
+                if(du.getStatus()!=atret.getStatus() && atret.getStatus()!= Status.NULL){
                     log.appendText(du.getName()+ " hat Status: "+atret.getStatus().toString()+"\n");
                 }
                 du.appStatus(atret.getStatus());
