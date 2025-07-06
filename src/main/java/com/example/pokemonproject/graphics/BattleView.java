@@ -471,12 +471,6 @@ public class BattleView {
         p1HPBar.setProgress(Math.max(0, getP1().getLeben() / (double) getP1().getKP()));
         p2HPBar.setProgress(Math.max(0, getP2().getLeben() / (double) getP2().getKP()));
 
-        System.out.println("getP1(): " + getP1());
-        System.out.println("getP1().getBild1(): " + (getP1() != null ? getP1().getBild1() : "null"));
-        System.out.println("getClass().getResource(...): " +
-                (getP1() != null && getP1().getBild1() != null
-                        ? getClass().getResource(getP1().getBild1())
-                        : "null"));
 
         p1ImageView.setImage(new Image(Objects.requireNonNull(getClass().getResource(getP1().getBild1())).toExternalForm()));
         p2ImageView.setImage(new Image(Objects.requireNonNull(getClass().getResource(getP2().getBild2())).toExternalForm()));
