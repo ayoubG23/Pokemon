@@ -273,6 +273,9 @@ public class BattleView {
                 buffDisp(atret.getGegBuff(),du.getName());
                 ich.appBuff(atret.getIchBuff());
                 buffDisp(atret.getIchBuff(),ich.getName());
+                if(du.getStatus()!=atret.getStatus()){
+                    log.appendText(du.getName()+ " hat Status: "+atret.getStatus().toString()+"\n");
+                }
                 du.appStatus(atret.getStatus());
                 ich.Heal(atret.getHeil());
                 return atret.getSchreck();
