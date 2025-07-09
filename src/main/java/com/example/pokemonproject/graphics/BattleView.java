@@ -109,6 +109,10 @@ public class BattleView {
         // Stack background and foreground
         StackPane stack = new StackPane(bgView, foreground);
 
+        // making the background flexible
+        bgView.fitWidthProperty().bind(stack.widthProperty());
+        bgView.fitHeightProperty().bind(stack.heightProperty());
+
         // Wrap in VBox in case you want to add menus/toolbars later
         VBox root = new VBox(stack);
         return root;
@@ -118,10 +122,16 @@ public class BattleView {
     private ImageView getBackgroundView() {
         URL url = getClass().getResource("/images/background.png");
         if (url == null) return new ImageView();
+
         ImageView imageView = new ImageView(new Image(url.toExternalForm()));
-        imageView.setFitWidth(800);
-        imageView.setFitHeight(1000);
-        imageView.setPreserveRatio(true);
+        imageView.setPreserveRatio(false);
+
+        // resize with parent StackPane
+        imageView.setManaged(false);
+        imageView.setFitWidth(0); //it grows dynamically
+        imageView.setFitHeight(0);
+
+        // it will be later bound
         return imageView;
     }
 
