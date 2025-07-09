@@ -5,13 +5,12 @@ import com.example.pokemonproject.model.pokemon.Pokemon;
 import com.example.pokemonproject.model.pokemon.Team;
 import javafx.collections.FXCollections;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
-import java.util.List;
 
 public class SelectionView {
 
@@ -53,30 +52,61 @@ public class SelectionView {
 
         // On start click
         startBtn.setOnAction(e -> {
-            if ( //HIER MUSS NOCH CHECK HIN, DASS ALLE UNTERSCHIEDLICH SIND
-                    p1Combo1.getValue() == null || p1Combo2.getValue() == null || p1Combo3.getValue() == null || p1Combo4.getValue() == null||
-                    p2Combo1.getValue() == null || p2Combo2.getValue() == null || p2Combo3.getValue() == null || p2Combo4.getValue() == null)  {
-                return; // could show error message
+            // Erste Prüfung: Sind alle Felder ausgewählt?
+            if (
+                    p1Combo1.getValue() == null || p1Combo2.getValue() == null || p1Combo3.getValue() == null || p1Combo4.getValue() == null ||
+                            p2Combo1.getValue() == null || p2Combo2.getValue() == null || p2Combo3.getValue() == null || p2Combo4.getValue() == null
+            ) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Unvollständige Auswahl");
+                alert.setHeaderText(null);
+                alert.setContentText("Bitte wähle für beide Spieler je 4 verschiedene Pokémon aus.");
+                alert.showAndWait();
+                return;
             }
 
-            Team team1 = new Team(new Pokemon[]{Dex.newPokemon(p1Combo1.getValue()),Dex.newPokemon(p1Combo2.getValue()),Dex.newPokemon(p1Combo3.getValue()),Dex.newPokemon(p1Combo4.getValue())});
-            /*team1.addPokemon(p1Combo1.getValue());
-            team1.addPokemon(p1Combo2.getValue());
-            team1.addPokemon(p1Combo3.getValue());
-            team1.addPokemon(p1Combo4.getValue());
-            team1.setAktuell(p1Combo1.getValue());*/
-            Team team2 = new Team(new Pokemon[]{Dex.newPokemon(p2Combo1.getValue()),Dex.newPokemon(p2Combo2.getValue()),Dex.newPokemon(p2Combo3.getValue()),Dex.newPokemon(p2Combo4.getValue())});
-            /*team1.addPokemon(p2Combo1.getValue());
-            team1.addPokemon(p2Combo2.getValue());
-            team1.addPokemon(p2Combo3.getValue());
-            team1.addPokemon(p2Combo4.getValue());
-            team2.setAktuell(p2Combo1.getValue());*/
+            // Zweite Prüfung: Gibt es doppelte Werte?
+            if (
+                // Spieler 1
+                    p1Combo1.getValue().equals(p1Combo2.getValue()) ||
+                            p1Combo1.getValue().equals(p1Combo3.getValue()) ||
+                            p1Combo1.getValue().equals(p1Combo4.getValue()) ||
+                            p1Combo2.getValue().equals(p1Combo3.getValue()) ||
+                            p1Combo2.getValue().equals(p1Combo4.getValue()) ||
+                            p1Combo3.getValue().equals(p1Combo4.getValue()) ||
 
-            // Start battle
+                            // Spieler 2
+                            p2Combo1.getValue().equals(p2Combo2.getValue()) ||
+                            p2Combo1.getValue().equals(p2Combo3.getValue()) ||
+                            p2Combo1.getValue().equals(p2Combo4.getValue()) ||
+                            p2Combo2.getValue().equals(p2Combo3.getValue()) ||
+                            p2Combo2.getValue().equals(p2Combo4.getValue()) ||
+                            p2Combo3.getValue().equals(p2Combo4.getValue())
+            ) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Duplikate erkannt");
+                alert.setHeaderText(null);
+                alert.setContentText("Alle ausgewählten Pokémon müssen unterschiedlich sein.");
+                alert.showAndWait();
+                return;
+            }
+
+            // Wenn alles OK ist, geht es weiter
+            Team team1 = new Team(new Pokemon[]{
+                    Dex.newPokemon(p1Combo1.getValue()), Dex.newPokemon(p1Combo2.getValue()),
+                    Dex.newPokemon(p1Combo3.getValue()), Dex.newPokemon(p1Combo4.getValue())
+            });
+
+            Team team2 = new Team(new Pokemon[]{
+                    Dex.newPokemon(p2Combo1.getValue()), Dex.newPokemon(p2Combo2.getValue()),
+                    Dex.newPokemon(p2Combo3.getValue()), Dex.newPokemon(p2Combo4.getValue())
+            });
+
             BattleView battleView = new BattleView(team1, team2);
             Scene battleScene = new Scene(battleView.createContent(), 900, 800);
             stage.setScene(battleScene);
         });
+
 
         Scene scene = new Scene(grid, 600, 300);
         stage.setScene(scene);
