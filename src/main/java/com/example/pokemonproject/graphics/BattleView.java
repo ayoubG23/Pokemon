@@ -529,7 +529,7 @@ public class BattleView {
         box.setPadding(new Insets(20));
         String winner = playerWon ? " You " : " AI ";
         Label winLabel = new Label(winner + " win !");
-        Button closeBtn = new Button("Close Game");
+        Button closeBtn = new Button("Repeat Game");
         closeBtn.setOnAction(e -> {
             stage.close();
             StartGame.restartGame();
