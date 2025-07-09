@@ -8,15 +8,31 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.net.URL;
+
 public class SelectionView {
     private static Stage primaryStage;
+    GridPane grid = new GridPane();
 
     public static void setPrimaryStage(Stage stage) {
         primaryStage = stage;
+    }
+
+    private ImageView getBackgroundView() {
+        URL url = getClass().getResource("/images/Intro.jpg");
+        if (url == null) return new ImageView();
+        ImageView imageView = new ImageView(new Image(url.toExternalForm()));
+        imageView.setFitWidth(800);
+        imageView.setFitHeight(1000);
+        imageView.setPreserveRatio(true);
+        return imageView;
     }
 
     public void show(Stage stage) {
@@ -111,9 +127,15 @@ public class SelectionView {
             Scene battleScene = new Scene(battleView.createContent(), 900, 800);
             stage.setScene(battleScene);
         });
+        ImageView background = getBackgroundView();
+        background.setPreserveRatio(false); // Stretch image to fill
+        StackPane root = new StackPane();
+        root.getChildren().addAll(background, grid); // Background first
 
-
-        Scene scene = new Scene(grid, 600, 300);
+        Scene scene = new Scene(root, 800, 600);
+        // Bind image size to scene
+        background.fitWidthProperty().bind(scene.widthProperty());
+        background.fitHeightProperty().bind(scene.heightProperty());
         stage.setScene(scene);
         stage.setTitle("Pokémon Selection");
         stage.show();
