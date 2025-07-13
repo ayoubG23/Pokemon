@@ -40,6 +40,7 @@ public class BattleView {
     //private final Button switchButton = new Button("Switch Pokémon");
     private final ComboBox<Dex> switchButton;
     private boolean gameOver = false;
+    private boolean freeSwitch = false;
 
     public BattleView(Team p1Team, Team p2Team) {
         this.p1Team = p1Team;
@@ -226,7 +227,6 @@ public class BattleView {
                             if (p1Team.checkTod()) {
                                 endGame(false);
                             }
-                            log.appendText("Wechsel dein Pokemon!\n");
                             updatePokemonDisplay();
                             updateAttackButtons();
                         }
@@ -257,8 +257,14 @@ public class BattleView {
                 }
             }
         }
-        p1Team.getAktuell().rundeStatus();
-        p2Team.getAktuell().rundeStatus();
+        String pS = p1Team.getAktuell().rundeStatus();
+        if(pS != null){
+            log.appendText(pS + "\n");
+        }
+        String gS = p2Team.getAktuell().rundeStatus();
+        if(gS != null){
+            log.appendText(gS + "\n");
+        }
         if (p2Team.getAktuell().getTod()) {
             if (p2Team.checkTod()) {
                 endGame(true);
@@ -274,6 +280,7 @@ public class BattleView {
                 endGame(false);
             }
             log.appendText("Wechsel dein Pokemon!\n ");
+            freeSwitch = true;
             updatePokemonDisplay();
         }
         updatePokemonDisplay();
@@ -505,12 +512,53 @@ public class BattleView {
             log.appendText("Irgendetwas läuft hier schief :(\n");
             return false;
         }
-
+        if(p1Team.getAktuell().getDex() == dex){
+            log.appendText("Das Pokemon ist schon eingewechselt.");
+            return false;
+        }
         if (!pokemon.getTod()) {
+            Bot.Zug zug = bot.aiTurn(p1Team.getAktuell());
             p1Team.setAktuell(dex);
             log.appendText("Du wechselst zu: " + p1Team.getAktuell().getName() + "\n");
             updatePokemonDisplay();
-            //aiTurn();
+            if(!freeSwitch) {
+                if (zug == null) return true;
+                if (zug.isWecksel()) {
+                    if (p2Team.hasPokemon(zug.getDex())) {
+                        p2Team.setAktuell(zug.getDex());
+                        p2Team.getAktuell().eingewechselt();
+                        updatePokemonDisplay();
+                        log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+                        //sleep()
+                        updatePokemonDisplay();
+                    }
+                } else {
+                    AttackeReturn result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
+                    log.appendText(p2Team.getAktuell().getName() + " setzt " + zug.getAt().getName() + " ein.\n");
+                    attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
+                    if (p1Team.getAktuell().getTod()) {
+                        if (p1Team.checkTod()) {
+                            endGame(false);
+                        }
+                        log.appendText("Wechsel dein Pokemon!\n");
+                        freeSwitch = true;
+                        updatePokemonDisplay();
+                        updateAttackButtons();
+                    }
+                }
+            }else{
+                freeSwitch = false;
+            }
+            String pS = p1Team.getAktuell().rundeStatus();
+            if(pS != null){
+                log.appendText(pS + "\n");
+            }
+            String gS = p2Team.getAktuell().rundeStatus();
+            if(gS != null){
+                log.appendText(gS + "\n");
+            }
+            updatePokemonDisplay();
+            updateAttackButtons();
             return true;
         } else {
             log.appendText("Das Pokemon ist außer Gefecht gesetzt worden!\n");
@@ -574,9 +622,9 @@ public class BattleView {
         Stage stage = new Stage();
         VBox box = new VBox(10);
         box.setPadding(new Insets(20));
-        String winner = playerWon ? " Du " : " Gegner ";
-        Label winLabel = new Label(winner + " hat gewonnen!!");
-        Button closeBtn = new Button("Wiederhole das Spiel");
+        String winner = playerWon ? "Du hast " : "Der Gegner hat ";
+        Label winLabel = new Label(winner + "gewonnen!!");
+        Button closeBtn = new Button("Nochmal!");
         closeBtn.setOnAction(e -> {
             stage.close();
             StartGame.restartGame();

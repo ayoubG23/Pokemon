@@ -23,6 +23,7 @@ public abstract class Pokemon {
     double[] buff = new double[5]; // Attacken können Statuswerte verändern
     boolean tod;
     Status status;
+    int statCount = 0;
 
     Attacke[] attacks;
 
@@ -80,27 +81,39 @@ public abstract class Pokemon {
         this.status = status;
     }
 
-    public void rundeStatus() {
+    public String rundeStatus() {
         int rnd = (int) (Math.random() * 101);
         switch (status) {
             case Schlaf:
-                status = rnd <= 60 ? Status.Schlaf : Status.NULL;
-                break;
+                if(rnd-statCount*10 < 30){
+                    status = Status.NULL;
+                    statCount = 0;
+                    return this.getName() + " ist aufgewacht.";
+                }
+                statCount++;
+                return null;
             case Vergiftet:
                 this.Damage((int) (kp / 8.0));
-                break;
+                return this.getName() + " wird vom Gift geschadet.";
             case Brennt:
-                this.Damage((int) (kp / 16.0));
-                if (rnd <= 15) {
+                if (rnd < 15) {
                     status = Status.NULL;
                     buff[0] += 2;
+                    return this.getName() + " brennt nicht mehr.";
                 }
-                break;
+                this.Damage((int) (kp / 16.0));
+                return this.getName() + " nimmt Schaden vom Feuer.";
             case Paralysiert:
-                status = rnd <= 40 ? Status.Paralysiert : Status.NULL;
-                break;
+                if(rnd-statCount*5 < 25){
+                    status = Status.NULL;
+                    statCount = 0;
+                    return this.getName() + " ist nicht mehr paralysiert.";
+                }
+                statCount++;
+                return null;
             default:
-                status = status;
+                statCount = 0;
+                return null;
         }
     }
 
