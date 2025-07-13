@@ -15,6 +15,7 @@ public class Bot {
         this.team = team;
         calc = new double[4][4][14];
         ordnung = new Dex[] {geg.getPokemons()[0].getDex(), geg.getPokemons()[1].getDex(), geg.getPokemons()[2].getDex(),  geg.getPokemons()[3].getDex()};
+        //pokemon bewertung errechnen
         for(int a = 0; a < 4; a++){
             for(int b = 0; b < 4; b++){
                 for(int c = 0; c < 4; c++){
@@ -33,6 +34,7 @@ public class Bot {
         double calcD;
         double calcMax;
         int calcMaxIndex;
+        //setup zu berechnung
         for(int i = 0; i<4; i++){
             if(geg.getDex() == ordnung[i]){
                 indexDex = i;
@@ -44,7 +46,7 @@ public class Bot {
                 botDex = i;
             }
         }
-        // gucken ob wochseln gut ist
+        // gucken ob wechseln gut ist, beste ausgerechnete angriffstärke differenz hat und ob mehr als 40 prozent kp
         if(calc[botDex][indexDex][12]<calc[botDex][indexDex][13]) {
             calcMax = calc[botDex][indexDex][12]-calc[botDex][indexDex][13];
             calcMaxIndex = botDex;
@@ -60,13 +62,13 @@ public class Bot {
             }
         }
         int rnd = (int)(Math.random()*101);
-        if(rnd<50){
-            //richtige Attacke brechnen
+        if(rnd<60){
+            //starke Attacke brechnen
             calcD = 0;
             calcMax = 0;
             calcMaxIndex = -1;
             for(int i = 0; i<4; i++){
-                calcD  =calc[botDex][indexDex][i+0]*calc[botDex][indexDex][i+4];
+                calcD  =calc[botDex][indexDex][i]*calc[botDex][indexDex][i+4];
                 if(calcD > calcMax){
                     calcMaxIndex = i;
                     calcMax = calcD;
@@ -99,7 +101,7 @@ public class Bot {
                 botDex = i;
             }
         }
-
+        //nimm bestes pokemon und guck ob mehr als 30 prozent kp
         calcMax = calc[botDex][indexDex][12]-calc[botDex][indexDex][13];
         calcMaxIndex = botDex;
         for (int j = 0; j < 4; j++) {
@@ -111,8 +113,8 @@ public class Bot {
         }
         if(calcMaxIndex != botDex && (double)team.getPokemons()[calcMaxIndex].getLeben()/team.getPokemons()[calcMaxIndex].getKP() > 0.3){
             return team.getPokemons()[calcMaxIndex];
+            //ansonsten nimmste das mit den meisten leben
         }else{
-            calcD = 0;
             calcMax = 0;
             calcMaxIndex = 0;
             for (int j = 0; j < 4; j++) {

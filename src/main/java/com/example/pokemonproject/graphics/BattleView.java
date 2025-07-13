@@ -118,9 +118,9 @@ public class BattleView {
         updatePokemonDisplay();
         updateAttackButtons();
 
-        Label txt = new Label("Wähle eine Attacke oder wechsele dein Pokemon:");
+        Label txt = new Label("Wähle eine Attacke oder wechsel dein Pokemon:");
         txt.setStyle("-fx-text-fill: white;");
-        Label logtxt = new Label("Battle Log:");
+        Label logtxt = new Label("Kampfverlauf:");
         logtxt.setStyle("-fx-text-fill: white;");
         // Combine into foreground layout
         foreground.getChildren().addAll(
@@ -165,13 +165,14 @@ public class BattleView {
     }
 
     private void useAttack(Attacke attack) {
+        log.appendText("\n");
         if (gameOver) return;
         if (p1Team.getAktuell().getTod()) {
-            log.appendText("Bitte wechsele noch ein anderes Pokemon ein!\n");
+            log.appendText("Bitte wechsle noch ein anderes Pokemon ein!\n");
             return;
         }
         if (!attack.use()) {
-            log.appendText(getP1().getName() + " has no AP for this attack.\n");
+            log.appendText(getP1().getName() + " hat keine AP mehr für die Attacke!\n");
             return;
         }
 
@@ -507,12 +508,12 @@ public class BattleView {
 
         if (!pokemon.getTod()) {
             p1Team.setAktuell(dex);
-            log.appendText("Player 1 switched to " + p1Team.getAktuell().getName() + "\n");
+            log.appendText("Du wechselst zu: " + p1Team.getAktuell().getName() + "\n");
             updatePokemonDisplay();
             //aiTurn();
             return true;
         } else {
-            log.appendText("That Pokémon is fainted and cannot be used!\n");
+            log.appendText("Das Pokemon ist außer Gefecht gesetzt worden!\n");
             return false;
         }
     }
@@ -573,16 +574,16 @@ public class BattleView {
         Stage stage = new Stage();
         VBox box = new VBox(10);
         box.setPadding(new Insets(20));
-        String winner = playerWon ? " You " : " AI ";
-        Label winLabel = new Label(winner + " win !");
-        Button closeBtn = new Button("Repeat Game");
+        String winner = playerWon ? " Du " : " Gegner ";
+        Label winLabel = new Label(winner + " hat gewonnen!!");
+        Button closeBtn = new Button("Wiederhole das Spiel");
         closeBtn.setOnAction(e -> {
             stage.close();
             StartGame.restartGame();
         });
         box.getChildren().addAll(winLabel, closeBtn);
         Scene scene = new Scene(box, 200, 100);
-        stage.setTitle("Game Over");
+        stage.setTitle("Game Over!");
         stage.setScene(scene);
         stage.show();
     }
