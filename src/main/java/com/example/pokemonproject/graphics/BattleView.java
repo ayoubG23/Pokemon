@@ -159,8 +159,6 @@ public class BattleView {
                 AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
                 log.appendText(p1Team.getAktuell().getName() + " setzt " + attack.getName() + " ein.\n");
                 attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
-                p1Team.getAktuell().rundeStatus();
-                p2Team.getAktuell().rundeStatus();
                 if (p2Team.getAktuell().getTod()) {
                     if (p2Team.checkTod()) {
                         endGame(true);
@@ -173,56 +171,9 @@ public class BattleView {
                 }
             }
             updatePokemonDisplay();
-            return;
-        }
-        if (p1Team.getAktuell().getInit() >= p2Team.getAktuell().getInit()) {
-            AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
-            log.appendText(p1Team.getAktuell().getName() + " setzt " + attack.getName() + " ein.\n");
-            attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
-            if (p2Team.getAktuell().getTod()) {
-                if (p2Team.checkTod()) {
-                    endGame(true);
-                }
-                Pokemon wechsel = bot.wechsel(getP1());
-                p2Team.setAktuell(wechsel.getDex());
-                p2Team.getAktuell().eingewechselt();
-                updatePokemonDisplay();
-                log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
-            } else {
-                if (result.getSchreck()) {
-                    log.appendText(getP2().getName() + " schreckt zurück\n");
-                } else {
-                    result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
-                    log.appendText(p2Team.getAktuell().getName() + " setzt " + zug.getAt().getName() + " ein.\n");
-                    attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
-                    if (p1Team.getAktuell().getTod()) {
-                        if (p1Team.checkTod()) {
-                            endGame(false);
-                        }
-                        log.appendText("Wechsel dein Pokemon!\n");
-                        updatePokemonDisplay();
-                        updateAttackButtons();
-                    }
-                }
-            }
-        } else {
-            AttackeReturn result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
-            log.appendText(p2Team.getAktuell().getName() + " setzt " + zug.getAt().getName() + " ein.\n");
-            attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
-            if (p1Team.getAktuell().getTod()) {
-                if (p1Team.checkTod()) {
-                    endGame(false);
-                }
-                log.appendText("Wechsel dein Pokemon!\n ");
-                p1Team.getAktuell().rundeStatus();
-                p2Team.getAktuell().rundeStatus();
-                updatePokemonDisplay();
-                return;
-            }
-            if (result.getSchreck()) {
-                log.appendText(getP1().getName() + " schreckt zurück\n");
-            } else {
-                result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
+        }else {
+            if (p1Team.getAktuell().getInit() >= p2Team.getAktuell().getInit()) {
+                AttackeReturn result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
                 log.appendText(p1Team.getAktuell().getName() + " setzt " + attack.getName() + " ein.\n");
                 attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
                 if (p2Team.getAktuell().getTod()) {
@@ -234,11 +185,67 @@ public class BattleView {
                     p2Team.getAktuell().eingewechselt();
                     updatePokemonDisplay();
                     log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+                } else {
+                    if (result.getSchreck()) {
+                        log.appendText(getP2().getName() + " schreckt zurück\n");
+                    } else {
+                        result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
+                        log.appendText(p2Team.getAktuell().getName() + " setzt " + zug.getAt().getName() + " ein.\n");
+                        attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
+                        if (p1Team.getAktuell().getTod()) {
+                            if (p1Team.checkTod()) {
+                                endGame(false);
+                            }
+                            log.appendText("Wechsel dein Pokemon!\n");
+                            updatePokemonDisplay();
+                            updateAttackButtons();
+                        }
+                    }
+                }
+            } else {
+                AttackeReturn result = zug.getAt().attacke(p2Team.getAktuell(), p1Team.getAktuell());
+                log.appendText(p2Team.getAktuell().getName() + " setzt " + zug.getAt().getName() + " ein.\n");
+                attackeAnwenden(result, p2Team.getAktuell(), p1Team.getAktuell());
+                if (!p1Team.getAktuell().getTod()) {
+                    if (result.getSchreck()) {
+                        log.appendText(getP1().getName() + " schreckt zurück\n");
+                    } else {
+                        result = attack.attacke(p1Team.getAktuell(), p2Team.getAktuell());
+                        log.appendText(p1Team.getAktuell().getName() + " setzt " + attack.getName() + " ein.\n");
+                        attackeAnwenden(result, p1Team.getAktuell(), p2Team.getAktuell());
+                        if (p2Team.getAktuell().getTod()) {
+                            if (p2Team.checkTod()) {
+                                endGame(true);
+                            }
+                            Pokemon wechsel = bot.wechsel(getP1());
+                            p2Team.setAktuell(wechsel.getDex());
+                            p2Team.getAktuell().eingewechselt();
+                            updatePokemonDisplay();
+                            log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+                        }
+                    }
                 }
             }
         }
         p1Team.getAktuell().rundeStatus();
         p2Team.getAktuell().rundeStatus();
+        if (p2Team.getAktuell().getTod()) {
+            if (p2Team.checkTod()) {
+                endGame(true);
+            }
+            Pokemon wechsel = bot.wechsel(getP1());
+            p2Team.setAktuell(wechsel.getDex());
+            p2Team.getAktuell().eingewechselt();
+            updatePokemonDisplay();
+            log.appendText("Gegner wechselt zu " + p2Team.getAktuell().getName() + "\n");
+        }
+        if (p1Team.getAktuell().getTod()) {
+            if (p1Team.checkTod()) {
+                endGame(false);
+            }
+            log.appendText("Wechsel dein Pokemon!\n ");
+            updatePokemonDisplay();
+        }
         updatePokemonDisplay();
         updateAttackButtons();
 

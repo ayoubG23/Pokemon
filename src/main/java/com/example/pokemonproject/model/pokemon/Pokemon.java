@@ -84,7 +84,7 @@ public abstract class Pokemon {
         int rnd = (int) (Math.random() * 101);
         switch (status) {
             case Schlaf:
-                status = rnd <= 40 ? Status.Schlaf : Status.NULL;
+                status = rnd <= 60 ? Status.Schlaf : Status.NULL;
                 break;
             case Vergiftet:
                 this.Damage((int) (kp / 8.0));
@@ -97,7 +97,7 @@ public abstract class Pokemon {
                 }
                 break;
             case Paralysiert:
-                status = rnd <= 30 ? Status.Paralysiert : Status.NULL;
+                status = rnd <= 40 ? Status.Paralysiert : Status.NULL;
                 break;
             default:
                 status = status;
