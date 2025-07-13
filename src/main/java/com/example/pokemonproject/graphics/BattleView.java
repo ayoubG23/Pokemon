@@ -14,6 +14,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -62,18 +63,25 @@ public class BattleView {
         VBox foreground = new VBox(10);
         foreground.setPadding(new Insets(15));
 
+        //Farbe ändern von p2 schrift
+        p2NameLabel.setStyle("-fx-text-fill: white;");
+        p2HPLabel.setStyle("-fx-text-fill: white;");
         // HP Info
         VBox p1Box = new VBox(p1NameLabel, p1HPLabel, p1HPBar);
         VBox p2Box = new VBox(p2NameLabel, p2HPLabel, p2HPBar);
-        HBox hpInfo = new HBox(500, p1Box, p2Box);
+
 
         // Pokémon Images
-        p1ImageView.setFitWidth(150);
+        p1ImageView.setFitWidth(250);
         p1ImageView.setPreserveRatio(true);
         p2ImageView.setFitWidth(150);
         p2ImageView.setPreserveRatio(true);
-        HBox imageRow = new HBox(450, p1ImageView, p2ImageView);
-
+        //HBox imageRow = new HBox(450, p1ImageView, p2ImageView);
+        //HBox hpInfo = new HBox(500, p1Box, p2Box);
+        //HBox hp1 = new HBox(10, p1Box);
+        //HBox play1 =  new HBox(10, p1ImageView);
+        //HBox hp2 = new HBox(p2Box);
+        //HBox play2 =  new HBox(p2ImageView);
         // Attack buttons
         VBox attackButtonBox = new VBox(5);
         for (int i = 0; i < 4; i++) {
@@ -91,18 +99,37 @@ public class BattleView {
         log.setEditable(false);
         log.setPrefHeight(200);
 
+        //Versuch mit UI
+        p2Box.setLayoutY(30);
+        p2Box.setLayoutX(480);
+        p2ImageView.setLayoutY(90);
+        p2ImageView.setLayoutX(560);
+        p1Box.setLayoutY(180);
+        p1Box.setLayoutX(10);
+        p1ImageView.setLayoutY(173);
+        p1ImageView.setLayoutX(60);
+        attackButtonBox.setLayoutY(0);
+        switchButton.setLayoutY(130);
+        Pane pokeP = new Pane( p2ImageView, p2Box, p1ImageView, p1Box, attackButtonBox, switchButton);
+
         // Update UI with initial Pokémon
         updatePokemonDisplay();
         updateAttackButtons();
 
+        Label txt = new Label("Choose Attack for " + getP1().getName() + ":");
+        txt.setStyle("-fx-text-fill: white;");
+        Label logtxt = new Label("Battle Log:");
+        logtxt.setStyle("-fx-text-fill: white;");
         // Combine into foreground layout
         foreground.getChildren().addAll(
-                hpInfo,
-                imageRow,
-                new Label("Choose Attack for " + getP1().getName() + ":"),
-                attackButtonBox,
-                switchButton,
-                new Label("Battle Log:"),
+                //hpInfo,
+                //imageRow,
+                txt,
+                pokeP,
+                //attackButtonBox,
+                //switchButton,
+                //hp2,play2,hp1,play1,
+                logtxt,
                 log
         );
 
@@ -120,7 +147,7 @@ public class BattleView {
 
 
     private ImageView getBackgroundView() {
-        URL url = getClass().getResource("/images/background.png");
+        URL url = getClass().getResource("/images/background2.png");
         if (url == null) return new ImageView();
 
         ImageView imageView = new ImageView(new Image(url.toExternalForm()));
