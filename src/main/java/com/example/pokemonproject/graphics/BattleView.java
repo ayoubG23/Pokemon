@@ -66,6 +66,8 @@ public class BattleView {
         //Farbe ändern von p2 schrift
         p2NameLabel.setStyle("-fx-text-fill: white;");
         p2HPLabel.setStyle("-fx-text-fill: white;");
+        p1NameLabel.setStyle("-fx-text-fill: white;");
+        p1HPLabel.setStyle("-fx-text-fill: white;");
         // HP Info
         VBox p1Box = new VBox(p1NameLabel, p1HPLabel, p1HPBar);
         VBox p2Box = new VBox(p2NameLabel, p2HPLabel, p2HPBar);
@@ -116,7 +118,7 @@ public class BattleView {
         updatePokemonDisplay();
         updateAttackButtons();
 
-        Label txt = new Label("Choose Attack for " + getP1().getName() + ":");
+        Label txt = new Label("Wähle eine Attacke oder wechsele dein Pokemon:");
         txt.setStyle("-fx-text-fill: white;");
         Label logtxt = new Label("Battle Log:");
         logtxt.setStyle("-fx-text-fill: white;");
