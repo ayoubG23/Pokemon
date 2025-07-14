@@ -1,87 +1,92 @@
- ## Abschlussbericht
- #Spielbeschreibung
+ # 🕹️ Pokémon Spiel – Abschlussprojekt
+
+
+
+## 📜 Abschlussbericht
+
+### 🎮 Spielbeschreibung
+
 In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweils ein Team aus Pokémon wählen und rundenbasiert gegeneinander kämpfen. Ziel ist es, alle gegnerischen Pokémon zu besiegen. Das Spiel bietet eine grafische Benutzeroberfläche (GUI), durch die sowohl menschliche Spieler als auch ein KI-gesteuerter Bot spielen können.
 
-#Spielregeln
-Zu Beginn wählen beide Spieler (oder ein Spieler + Bot) jeweils ihre Pokémon.
+### 📏 Spielregeln
 
-Im Kampf wählt man pro Runde eine Attacke aus.
+- Zu Beginn wählen beide Spieler (oder ein Spieler + Bot) jeweils ihre Pokémon.
+- Im Kampf wählt man pro Runde eine Attacke aus.
+- Die Attacken haben verschiedene Effekte (Schaden, Statusveränderungen etc.).
+- Das Spiel ist rundenbasiert – der schnellere Pokémon greift zuerst an.
+- Der Kampf endet, wenn alle Pokémon eines Teams besiegt wurden.
 
-Die Attacken haben verschiedene Effekte (Schaden, Statusveränderungen etc.).
+---
 
-Das Spiel ist rundenbasiert – der schnellere Pokémon greift zuerst an.
+### ⚙️ Technische Umsetzung
 
-Der Kampf endet, wenn alle Pokémon eines Teams besiegt wurden.
+#### 🖼️ GUI (Design)
+- Aufbau mit JavaFX.
+- Pokémon werden visuell dargestellt (Bilder, Health-Bars, Buttons zur Attackenwahl).
+- Dynamische Anzeigen für Textausgaben und Statusveränderungen.
+- Hauptmenü, Auswahlbildschirm und Kampfansicht gestaltet.
 
- Technische Umsetzung
- GUI (Design)
-Aufbau mit JavaFX.
+#### 🧠 Spiellogik
+- Die Grundstruktur des Spiels wurde zuerst mit einer einfachen Logik umgesetzt:
+  - Kampfabfolge
+  - Schadensberechnung
+  - Siegbedingung
+- Diese Basislogik war die Grundlage für spätere Erweiterungen.
 
-Pokémon werden visuell dargestellt (Bilder, Health-Bars, Buttons zur Attackenwahl).
+#### 🤖 Bot (KI)
+- Der KI-Bot wurde implementiert, um automatisch gegen einen Spieler zu kämpfen.
+- Verbunden über ein Interface, das mit der Spiellogik interagiert.
+- Verbesserte Entscheidungslogik basierend auf der Spielsituation.
 
-Dynamische Anzeigen für Textausgaben und Statusveränderungen.
+#### 🧬 Pokémon- und Attackenklassen
+- Jedes Pokémon besitzt eigene Stats, Typen und Attacken.
+- Attacken wurden als eigene Klassen mit individuellen Effekten modelliert.
+- Erweiterbarkeit durch neue Attacken/Pokémon ist gegeben.
 
-Hauptmenü, Auswahlbildschirm und Kampfansicht gestaltet.
+---
 
- Spiellogik
-Die Grundstruktur des Spiels wurde zuerst mit einer einfachen Logik umgesetzt:
+### 👥 Wer hat was gemacht?
 
-Kampfabfolge
+| Person    | Aufgabenbereich                                                                 |
+|-----------|----------------------------------------------------------------------------------|
+| **Ammar** | Design der GUI, Erstellung und Einbindung der Bilder                         |
+| **Mike** | Erstellung der Pokémon- und Attackenklassen, GUI-Verbesserungen, `.jar`-Export |
+| **Ayoub** | Verbesserung des KI-Bots, Anbindung der Interfaces                            |
+| **Abdul Jalil** | Grundlage der Spiellogik, erste funktionierende Game-Version                  |
 
-Schadensberechnung
+---
 
-Siegbedingung
+## 🛠️ Anleitung
 
-Diese Basislogik war die Grundlage für spätere Erweiterungen.
+### 1️⃣ Projekt ausführen (Schritt-für-Schritt)
 
- Bot (KI)
-Der KI-Bot wurde implementiert, um automatisch gegen einen Spieler zu kämpfen.
+**Voraussetzungen:**
+- Java Runtime Environment (JRE) **Version 17 oder höher** installiert.
 
-Verbunden über ein Interface, das mit der Spiellogik interagiert.
+**Ausführung:**
+1. Repository clonen oder als ZIP herunterladen.
+2. Im Projektverzeichnis die Datei `PokemonSpiel.jar` finden.
+3. Doppelklick auf die `.jar`-Datei zum Starten des Spiels.
 
-Verbessert durch gezielte Strategien (z.B. Angriff basierend auf gegnerischem Typ).
+> Alternativ:  
+> Konsole öffnen → `java -jar PokemonSpiel.jar`
 
- Pokémon- und Attackenklassen
-Jedes Pokémon besitzt eigene Stats, Typen und Attacken.
+---
 
-Attacken wurden als eigene Klassen mit individuellen Effekten modelliert.
+### 2️⃣ Spielanleitung
 
-Erweiterbarkeit durch neue Attacken/Pokémon ist gegeben.
+- **Startbildschirm:**  
+  Wähle dein Team aus den verfügbaren Pokémon aus.
 
-## Wer hat was gemacht?
-#Person	Aufgabenbereich
-Ammar :	Design der GUI, Erstellung und Einbindung der Bilder
-Mike :	Erstellung der Pokémon- und Attackenklassen, Verbesserung des Designs, Export des Spiels als .jar
-Ayoub :	Verbesserung der KI (Bot), Anbindung der Interfaces
-Abdul_Jalil :	Grundlage der Spiellogik, erste lauffähige Version des Spiels
+- **Kampfphase:**  
+  Pro Runde wählst du eine deiner verfügbaren Attacken aus.
 
-## Anleitung
-1️ Projekt ausführen (Schritt-für-Schritt)
-Voraussetzungen:
+- **Ziel:**  
+  Besiege alle gegnerischen Pokémon.
 
-Java Runtime Environment (JRE) Version 17 oder höher installiert.
+- **Hinweis:**  
+  Wenn du gegen den Bot spielst, wird dieser automatisch handeln.
 
-Ausführung:
+---
 
-Repository clonen oder herunterladen.
-
-.jar-Datei im Projektverzeichnis öffnen.
-
-Doppelklick auf die .jar, um das Spiel zu starten.
-
-Falls Probleme auftreten:
-Konsole öffnen → java -jar PokemonSpiel.jar
-
-##2️ So spielt man das Spiel
-Startbildschirm:
-Wähle dein Team aus verfügbaren Pokémon.
-
-Kampfphase:
-Pro Runde wählst du eine deiner verfügbaren Attacken aus.
-
-Ziel:
-Besiege alle gegnerischen Pokémon.
-
-Hinweis:
-Der Bot spielt automatisch und trifft Entscheidungen auf Basis der Spielsituation.
 
