@@ -534,7 +534,7 @@ public class BattleView {
             return false;
         }
         if(p1Team.getAktuell().getDex() == dex){
-            log.appendText("Das Pokemon ist schon eingewechselt.");
+            log.appendText("Das Pokemon ist schon eingewechselt.\n");
             return false;
         }
         if (!pokemon.getTod()) {
