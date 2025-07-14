@@ -143,23 +143,23 @@ public abstract class Pokemon {
 
     //statuswerte mit anwendung der buffs
     public int getAng() {
-        return (int) (ang * (buff[0] < 0 ? 2 / (buff[0] * -1 + 2) : (2 + buff[0] / 2)));
+        return (int) (ang * (buff[0] < 0 ? 2 / (buff[0] * -1 + 2) : ((2 + buff[0]) / 2)));
     }
 
     public int getVer() {
-        return (int) (ver * (buff[1] < 0 ? 2 / (buff[1] * -1 + 2) : (2 + buff[1] / 2)));
+        return (int) (ver * (buff[1] < 0 ? 2 / (buff[1] * -1 + 2) : ((2 + buff[1]) / 2)));
     }
 
     public int getSpAng() {
-        return (int) (spang * (buff[2] < 0 ? 2 / (buff[2] * -1 + 2) : (2 + buff[2] / 2)));
+        return (int) (spang * (buff[2] < 0 ? 2 / (buff[2] * -1 + 2) : ((2 + buff[2]) / 2)));
     }
 
     public int getSpVer() {
-        return (int) (spver * (buff[3] < 0 ? 2 / (buff[3] * -1 + 2) : (2 + buff[3] / 2)));
+        return (int) (spver * (buff[3] < 0 ? 2 / (buff[3] * -1 + 2) : ((2 + buff[3]) / 2)));
     }
 
     public int getInit() {
-        return (int) (init * (buff[4] < 0 ? 2 / (buff[4] * -1 + 2) : (2 + buff[4] / 2)));
+        return (int) (init * (buff[4] < 0 ? 2 / (buff[4] * -1 + 2) : ((2 + buff[4]) / 2)));
     }
 
     //statuswerte ohne veränderung

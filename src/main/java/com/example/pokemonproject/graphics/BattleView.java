@@ -3,10 +3,7 @@ package com.example.pokemonproject.graphics;
 import com.example.pokemonproject.StartGame;
 import com.example.pokemonproject.model.attacke.Attacke;
 import com.example.pokemonproject.model.attacke.AttackeReturn;
-import com.example.pokemonproject.model.pokemon.Dex;
-import com.example.pokemonproject.model.pokemon.Pokemon;
-import com.example.pokemonproject.model.pokemon.Status;
-import com.example.pokemonproject.model.pokemon.Team;
+import com.example.pokemonproject.model.pokemon.*;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -101,7 +98,11 @@ public class BattleView {
         }
 
         // Switch Button
+        Button btnP = new Button();
+        btnP.setOnAction(_ -> log.appendText(textPokemon(getP1())));
+        btnP.setText("i");
         switchButton.setOnAction(_ -> switchP1Pokemon(switchButton.getValue()));
+        HBox switcher = new HBox(15, switchButton, btnP);
 
         // Log
         log.setEditable(false);
@@ -117,8 +118,8 @@ public class BattleView {
         p1ImageView.setLayoutY(173);
         p1ImageView.setLayoutX(60);
         attackButtonBox.setLayoutY(0);
-        switchButton.setLayoutY(130);
-        Pane pokeP = new Pane( p2ImageView, p2Box, p1ImageView, p1Box, attackButtonBox, switchButton);
+        switcher.setLayoutY(130);
+        Pane pokeP = new Pane( p2ImageView, p2Box, p1ImageView, p1Box, attackButtonBox, switcher);
 
         // Update UI with initial Pokémon
         updatePokemonDisplay();
@@ -469,7 +470,21 @@ public class BattleView {
             }
         }
     }
-
+     public String textPokemon(Pokemon p) {
+        String erg = "\nTyp: " +p.getTypP().toString() + (p.getTypS() != Type.NULL ? " "+p.getTypS().toString() : "");
+        erg += "\nAngriff: "+ p.getRealAng();
+        if(p.getRealAng() != p.getAng()) erg+=" ("+p.getAng()+")";
+        erg += ", Verteidigung: "+ p.getRealVer();
+        if(p.getRealVer() != p.getVer()) erg+=" ("+p.getVer()+")";
+        erg += "\nSP-Angriff: "+ p.getRealSpAng();
+        if(p.getRealSpAng() != p.getSpAng()) erg+=" ("+p.getSpAng()+")";
+        erg += ", SP-Verteidigung: "+ p.getRealSpVer();
+        if(p.getRealSpVer() != p.getSpVer()) erg+=" ("+p.getSpVer()+")";
+        erg += "\nInit: "+ p.getRealInit();
+        if(p.getRealInit() != p.getInit()) erg+=" ("+p.getInit()+")";
+        erg+="\n";
+        return erg;
+    }
     /*
     private void aiTurn() {
         if (getP2().getTod() || gameOver) return;
