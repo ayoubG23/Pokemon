@@ -35,7 +35,7 @@ public class BattleView {
 
     private final Team p1Team;
     private final Team p2Team;
-    private final Button[] attackButtons = new Button[4];
+    private final Button[] attackButtons = new Button[8];
     private final Bot bot;
     //private final Button switchButton = new Button("Switch Pokémon");
     private final ComboBox<Dex> switchButton;
@@ -86,13 +86,18 @@ public class BattleView {
         //HBox hp2 = new HBox(p2Box);
         //HBox play2 =  new HBox(p2ImageView);
         // Attack buttons
+        HBox btnHB;
         VBox attackButtonBox = new VBox(5);
         for (int i = 0; i < 4; i++) {
             int index = i;
             Button btn = new Button();
             btn.setOnAction(_ -> useAttack(getP1().getAttack(index)));
+            Button btni = new Button();
+            btni.setOnAction(_ -> log.appendText(getP1().getAttack(index).getBeschreibung() + "\n"+ "Typ: "+getP1().getAttack(index).getTyp().toString() +" Art:"+ (getP1().getAttack(index).getSpz() ? "Spezial\n": "Physisch\n") + "Angriff: "+getP1().getAttack(index).getDamage()+" Trefferquote: "+getP1().getAttack(index).getGenau()+ "\n\n" ));
             attackButtons[i] = btn;
-            attackButtonBox.getChildren().add(btn);
+            attackButtons[i+4] = btni;
+            btnHB = new HBox(10,btn, btni);
+            attackButtonBox.getChildren().add(btnHB);
         }
 
         // Switch Button
@@ -588,12 +593,17 @@ public class BattleView {
         for (int i = 0; i < 4; i++) {
             Attacke atk = getP1().getAttack(i);
             Button btn = attackButtons[i];
+            Button btni = attackButtons[i+4];
             if (atk != null && !gameOver) {
                 btn.setText(atk.getName());
                 btn.setDisable(false);
+                btni.setText("i");
+                btni.setDisable(false);
             } else {
                 btn.setText("---");
                 btn.setDisable(true);
+                btni.setText(":(");
+                btni.setDisable(true);
             }
         }
 
