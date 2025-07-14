@@ -93,7 +93,7 @@ public class BattleView {
             Button btn = new Button();
             btn.setOnAction(_ -> useAttack(getP1().getAttack(index)));
             Button btni = new Button();
-            btni.setOnAction(_ -> log.appendText("\n"+ getP1().getAttack(index).getBeschreibung() + "\n"+ "Typ: "+getP1().getAttack(index).getTyp().toString() +" Art:"+ (getP1().getAttack(index).getSpz() ? "Spezial\n": "Physisch\n") + "Angriff: "+getP1().getAttack(index).getDamage()+" Trefferquote: "+getP1().getAttack(index).getGenau()+ "\n" ));
+            btni.setOnAction(_ -> log.appendText("\n"+ getP1().getAttack(index).getBeschreibung() + "\n"+ "Typ: "+getP1().getAttack(index).getTyp().toString() +" Art: "+ (getP1().getAttack(index).getSpz() ? "Spezial\n": "Physisch\n") + "Angriff: "+getP1().getAttack(index).getDamage()+" Trefferquote: "+getP1().getAttack(index).getGenau()+ "\n" ));
             attackButtons[i] = btn;
             attackButtons[i+4] = btni;
             btnHB = new HBox(10,btn, btni);
