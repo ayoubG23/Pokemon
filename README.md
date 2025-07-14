@@ -1,14 +1,14 @@
- # 🕹️ Pokémon Spiel – Abschlussprojekt
+ #  Pokémon Spiel – Abschlussprojekt
 
 
 
-## 📜 Abschlussbericht
+##  Abschlussbericht
 
-### 🎮 Spielbeschreibung
+###  Spielbeschreibung
 
 In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweils ein Team aus Pokémon wählen und rundenbasiert gegeneinander kämpfen. Ziel ist es, alle gegnerischen Pokémon zu besiegen. Das Spiel bietet eine grafische Benutzeroberfläche (GUI), durch die sowohl menschliche Spieler als auch ein KI-gesteuerter Bot spielen können.
 
-### 📏 Spielregeln
+###  Spielregeln
 
 - Zu Beginn wählen beide Spieler (oder ein Spieler + Bot) jeweils ihre Pokémon.
 - Im Kampf wählt man pro Runde eine Attacke aus.
@@ -18,34 +18,34 @@ In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweil
 
 ---
 
-### ⚙️ Technische Umsetzung
+###  Technische Umsetzung
 
-#### 🖼️ GUI (Design)
+####  GUI (Design)
 - Aufbau mit JavaFX.
 - Pokémon werden visuell dargestellt (Bilder, Health-Bars, Buttons zur Attackenwahl).
 - Dynamische Anzeigen für Textausgaben und Statusveränderungen.
 - Hauptmenü, Auswahlbildschirm und Kampfansicht gestaltet.
 
-#### 🧠 Spiellogik
+####  Spiellogik
 - Die Grundstruktur des Spiels wurde zuerst mit einer einfachen Logik umgesetzt:
   - Kampfabfolge
   - Schadensberechnung
   - Siegbedingung
 - Diese Basislogik war die Grundlage für spätere Erweiterungen.
 
-#### 🤖 Bot (KI)
+####  Bot (KI)
 - Der KI-Bot wurde implementiert, um automatisch gegen einen Spieler zu kämpfen.
 - Verbunden über ein Interface, das mit der Spiellogik interagiert.
 - Verbesserte Entscheidungslogik basierend auf der Spielsituation.
 
-#### 🧬 Pokémon- und Attackenklassen
+####  Pokémon- und Attackenklassen
 - Jedes Pokémon besitzt eigene Stats, Typen und Attacken.
 - Attacken wurden als eigene Klassen mit individuellen Effekten modelliert.
 - Erweiterbarkeit durch neue Attacken/Pokémon ist gegeben.
 
 ---
 
-### 👥 Wer hat was gemacht?
+###  Wer hat was gemacht?
 
 | Person    | Aufgabenbereich                                                                 |
 |-----------|----------------------------------------------------------------------------------|
@@ -56,9 +56,9 @@ In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweil
 
 ---
 
-## 🛠️ Anleitung
+##  Anleitung
 
-### 1️⃣ Projekt ausführen (Schritt-für-Schritt)
+###  Projekt ausführen (Schritt-für-Schritt)
 
 **Voraussetzungen:**
 - Java Runtime Environment (JRE) **Version 17 oder höher** installiert.
@@ -73,7 +73,7 @@ In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweil
 
 ---
 
-### 2️⃣ Spielanleitung
+###  Spielanleitung
 
 - **Startbildschirm:**  
   Wähle dein Team aus den verfügbaren Pokémon aus.
