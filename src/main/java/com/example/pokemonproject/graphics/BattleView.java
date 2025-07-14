@@ -527,6 +527,7 @@ public class BattleView {
 
     private boolean switchP1Pokemon(Dex dex) {
         if (gameOver) return false;
+        log.appendText("\n");
         Pokemon pokemon = p1Team.getPokemon(dex);
         if (pokemon == null) {
             log.appendText("Irgendetwas läuft hier schief :(\n");
