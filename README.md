@@ -65,8 +65,8 @@ In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils 
 - Java Runtime Environment (JRE) **Version 17 oder höher** installiert.
 
 **Ausführung:**
-1. Repository clonen oder als ZIP herunterladen. (bitte den Emprovements Branch)
-2. Konsole öffnen →
+1. Repository clonen oder als ZIP herunterladen. (bitte den Emprovements Branch) →
+2. Konsole öffnen → navigiere zu dem Ordner mit der .jar:
 ```bash
 java --module-path *Pfad zu javafx library* --add-modules javafx.base,javafx.controls,javafx.graphics,javafx.fxml -jar PokemonProject-1.0-SNAPSHOT.jar
 ```
