@@ -39,7 +39,8 @@ In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils 
 - Verbesserte Entscheidungslogik basierend auf der Spielsituation.
 
 ####  Pokémon- und Attackenklassen
-- Jedes Pokémon besitzt eigene Stats, Typen und Attacken.
+- Jedes Pokémon besitzt eigene Stats, Typen, aktuelle Statuseffekte, aktuelle Statusveränderungen und Attacken.
+- Diese sind dem wahren Pokemon's nachempfunden und bieten im Spiel einen realistischen Pokemonkampf.
 - Attacken wurden als eigene Klassen mit individuellen Effekten modelliert.
 - Erweiterbarkeit durch neue Attacken/Pokémon ist gegeben.
 
@@ -65,7 +66,9 @@ In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils 
 
 **Ausführung:**
 1. Repository clonen oder als ZIP herunterladen. (bitte den Emprovements Branch)
-2. Konsole öffnen → `java -jar "Pfad zu javafx library" PokemonSpiel.jar`
+2. Konsole öffnen → ```bash
+java --module-path *Pfad zu javafx library* --add-modules javafx.base,javafx.controls,javafx.graphics,javafx.fxml -jar PokemonProject-1.0-SNAPSHOT.jar
+```
 
 ---
 
