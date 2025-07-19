@@ -4,7 +4,7 @@
 
 ##  Abschlussbericht
 
-(Neueste Version liegt in Emprovements-Branch!)
+(Neueste Version vom Spiel (mit der .jar) liegt in Emprovements-Branch!)
 
 ###  Spielbeschreibung
 
