@@ -4,6 +4,8 @@
 
 ##  Abschlussbericht
 
+(Neueste Version liegt in Emprovements-Branch!)
+
 ###  Spielbeschreibung
 
 In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils aus 4 Pokémon wählen und rundenbasiert gegeneinander kämpfen. Ziel ist es, alle gegnerischen Pokémon zu besiegen. Das Spiel bietet eine grafische Benutzeroberfläche (GUI), durch die der  menschliche Spieler gegen einen Bot spielen kann.
