@@ -6,14 +6,14 @@
 
 ###  Spielbeschreibung
 
-In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweils ein Team aus Pokémon wählen und rundenbasiert gegeneinander kämpfen. Ziel ist es, alle gegnerischen Pokémon zu besiegen. Das Spiel bietet eine grafische Benutzeroberfläche (GUI), durch die sowohl menschliche Spieler als auch ein KI-gesteuerter Bot spielen können.
+In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils aus 4 Pokémon wählen und rundenbasiert gegeneinander kämpfen. Ziel ist es, alle gegnerischen Pokémon zu besiegen. Das Spiel bietet eine grafische Benutzeroberfläche (GUI), durch die der  menschliche Spieler gegen einen Bot spielen kann.
 
 ###  Spielregeln
 
-- Zu Beginn wählen beide Spieler (oder ein Spieler + Bot) jeweils ihre Pokémon.
-- Im Kampf wählt man pro Runde eine Attacke aus.
+- Zu Beginn wählt der Spieler jeweils die Pokémon von dem Bot und sich selbst.
+- Im Kampf wählt man pro Runde eine Attacke oder einen Wechsel aus.
 - Die Attacken haben verschiedene Effekte (Schaden, Statusveränderungen etc.).
-- Das Spiel ist rundenbasiert – der schnellere Pokémon greift zuerst an.
+- Das Spiel ist rundenbasiert – das schnellere Pokémon greift zuerst an.
 - Der Kampf endet, wenn alle Pokémon eines Teams besiegt wurden.
 
 ---
@@ -34,7 +34,7 @@ In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweil
 - Diese Basislogik war die Grundlage für spätere Erweiterungen.
 
 ####  Bot (KI)
-- Der KI-Bot wurde implementiert, um automatisch gegen einen Spieler zu kämpfen.
+- Der Bot wurde implementiert, um automatisch gegen einen Spieler zu kämpfen.
 - Verbunden über ein Interface, das mit der Spiellogik interagiert.
 - Verbesserte Entscheidungslogik basierend auf der Spielsituation.
 
@@ -64,28 +64,21 @@ In unserem Pokémon-Spiel treten zwei Spieler gegeneinander an, wobei sie jeweil
 - Java Runtime Environment (JRE) **Version 17 oder höher** installiert.
 
 **Ausführung:**
-1. Repository clonen oder als ZIP herunterladen.
-2. Im Projektverzeichnis die Datei `PokemonSpiel.jar` finden.
-3. Doppelklick auf die `.jar`-Datei zum Starten des Spiels.
-
-> Alternativ:  
-> Konsole öffnen → `java -jar PokemonSpiel.jar`
+1. Repository clonen oder als ZIP herunterladen. (bitte den Emprovements Branch)
+2. Konsole öffnen → `java -jar "Pfad zu javafx library" PokemonSpiel.jar`
 
 ---
 
 ###  Spielanleitung
 
 - **Startbildschirm:**  
-  Wähle dein Team aus den verfügbaren Pokémon aus.
+  Wähle dein Team aus den verfügbaren Pokémon aus, sowie das Team des Bots.
 
 - **Kampfphase:**  
-  Pro Runde wählst du eine deiner verfügbaren Attacken aus.
+  Pro Runde wählst du eine deiner verfügbaren Attacken aus (Oder wechselst).
 
 - **Ziel:**  
   Besiege alle gegnerischen Pokémon.
-
-- **Hinweis:**  
-  Wenn du gegen den Bot spielst, wird dieser automatisch handeln.
 
 ---
 
