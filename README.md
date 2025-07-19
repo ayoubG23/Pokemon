@@ -66,7 +66,8 @@ In unserem Pokémon-Spiel treten zwei Teams gegeneinander an, wobei sie jeweils 
 
 **Ausführung:**
 1. Repository clonen oder als ZIP herunterladen. (bitte den Emprovements Branch)
-2. Konsole öffnen → ```bash
+2. Konsole öffnen →
+```bash
 java --module-path *Pfad zu javafx library* --add-modules javafx.base,javafx.controls,javafx.graphics,javafx.fxml -jar PokemonProject-1.0-SNAPSHOT.jar
 ```
 
